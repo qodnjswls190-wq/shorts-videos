@@ -43,11 +43,11 @@ const SC={
 hook(a,b){bg('reservoir',a-1,E('hook_1'),{z1:1.16,br:.75});
  A(on('hook_0',.6)*(1-on('hook_0_1',.3)),()=>S('1991년',W/2,440,210));
  mt(on('hook_0_1',.5)*(1-on('hook_1',.5)),()=>ponds((t-E('hook_0_1')-.3)/2.3));A(on('hook_0_1',.5)*(1-on('hook_1',.5)),()=>{S('저수지 아홉 곳',W/2,330,120)});
- bg('dawn',E('hook_1'),E('hook_2'),{br:.55});A(on('hook_1',.6)*(1-on('hook_2',.4)),()=>{kidsRow(W/2,790,370);S('사라진 다섯 아이',W/2,270,110)});
+ bg('dawn',E('hook_1'),E('hook_2'),{br:.55});A(on('hook_1',.6)*(1-on('hook_2',.4)),()=>{kidsRow(W/2,800,400);S('사라진 다섯 아이',W/2,270,110)});
  bg('flyers',E('hook_2'),E('hook_3'),{z0:1.15,z1:1.03,br:.75});A(on('hook_2',.5)*(1-on('hook_3',.4)),()=>{S('수십만 명 동원',W/2,390,140);A(on('hook_2_1',.4),()=>T('전국에 뿌려진 실종 전단',W/2,540,56,{w:500}))});
  A(on('hook_3',.5)*(1-on('hook_4',.5)),()=>{dark(.97);[['물속','hook_3_1',.1],['다른 도시','hook_3_1',1.0]].forEach(([s,k,o],i)=>A(on(k,.3,o),()=>{const x=i?1300:620;S(s,x,440,140,{c:'#8f999c'});line(x-(i?310:190),440,x+(i?310:190),440,ez((t-E(k)-o-.35)/.35),RED,11)}))});
  mt(on('hook_4',.6),()=>{});A(on('hook_4_1',.6,.6),()=>ring(1130,430,120,95,ez((t-E('hook_4_1')-.7)/.7),12,2));A(on('hook_4_1',.5,1.2),()=>S('바로 그 산',W/2,690,120))},
-title(a,b){dark(1);bg('mountain',a,b,{z0:1,z1:1.1,br:.6,hold:1});A(io((t-a)/.5),()=>kidsRow(1400,760,330));ring(1400,600,360,245,ez((t-a-1)/.9),13,2);
+title(a,b){dark(1);bg('mountain',a,b,{z0:1,z1:1.1,br:.6,hold:1});A(io((t-a)/.5),()=>kidsRow(1385,745,280));ring(1385,605,455,250,ez((t-a-1)/.9),13,2);
  A(io((t-a)/.25),()=>{T('미제사건 5분 정리',150,290,38,{a:'left',c:DIM,ls:3});S('그 산에',150,430,170,{a:'left'});S('있었다',150,620,190,{a:'left',c:RED})});A(io((t-a-1.4)/.6),()=>T('개구리소년, 왜 11년을 못 찾았나',155,780,50,{a:'left',w:500}))},
 day(a,b){bg('village',a,E('day_2'),{px:-50,br:.72});bg('trail',E('day_2'),E('day_3'),{z1:1.2,br:.72});bg('creek',E('day_3'),E('day_4'),{br:.72});bg('mountain',E('day_4'),E('day_5'),{z0:1.15,z1:1.04,br:.55});bg('shoes',E('day_5'),b,{z0:1,z1:1.14,br:.68});
  A(io((t-a)/.5)*(1-on('day_2',.4)),()=>{line(190,330,190,600,ez((t-a)/.6),RED,8);S('1991. 3. 26.',230,400,130,{a:'left'});A(on('day_1',.5),()=>T('지방선거일 · 임시 공휴일',234,540,54,{a:'left',w:500,c:'#d5dadb'}))});
@@ -77,7 +77,7 @@ father(a,b){bg('archive',E('father_1'),E('father_2'),{br:.4});bg('floor',E('fath
  A(on('father_5',.5)*(1-on('father_6',.4)),()=>{T('누명을 쓴 아버지',W/2,330,52,{w:500});A(on('father_5_1',.5),()=>S('2001년, 별세',W/2,470,160))});
  A(on('father_6',.5),()=>{T('아들이 발견되기',W/2,330,52,{w:500});A(on('father_6_1',.5),()=>S('11개월 전',W/2,480,190,{c:RED}))})},
 found(a,b){bg('forest',a,E('found_1'),{z1:1.12,br:.75});bg('acorns',E('found_1'),E('found_2'),{z1:1.16,br:.75});bg('forest',E('found_2'),E('found_3'),{z0:1.2,z1:1.08,br:.6});
- A(on('found_0',.5)*(1-on('found_1',.4)),()=>S('2002. 9. 26.',W/2,440,190));A(on('found_1_1',.6)*(1-on('found_2',.4)),()=>{S('산속에서, 유골 발견',W/2,430,130)});
+ A(on('found_0',.5)*(1-on('found_1',.4)),()=>S('2002. 9. 26.',W/2,440,190));A(on('found_1_1',.6)*(1-on('found_2',.4)),()=>{S('산속에서 발견되다',W/2,430,130)});
  mid2('found_2','found_3','실종된 지','11년 6개월 만');
  mt(on('found_3',.6),()=>{});A(on('found_3',.5,.3),()=>{const x1=700,y1=640,x2=1180,y2=420,k=on('found_4_1',1.2);g.fillStyle=IV;g.beginPath();g.arc(x1,y1,13,0,7);g.fill();T('사라진 곳',x1,y1+52,40,{w:700});g.setLineDash([16,13]);line(x1,y1,x2,y2,k,'#ffcf5c',6);g.setLineDash([]);ring(x2,y2,62,54,ez((t-E('found_3')-.6)/.7),9,2);g.fillStyle=RED;g.beginPath();g.arc(x2,y2,14,0,7);g.fill();T('세방골',x2+150,y2-10,50);A(k,()=>S('약 2km',870,470,84,{c:'#ffcf5c'}));T('이해를 돕기 위한 그림 · 실제 지형과 다름',W/2,860,28,{w:500,c:DIM})})},
 dispute(a,b){bg('forest',a,E('dispute_3'),{z0:1.02,z1:1.2,br:.5});bg('lab',E('dispute_4'),E('dispute_5'),{br:.55});bg('mountain',E('dispute_6'),b,{br:.5});
@@ -97,7 +97,7 @@ law(a,b){bg('clockimg',a,E('law_1'),{z1:1.15,br:.5});bg('archive',E('law_3'),b,{
  A(on('law_3',.5),()=>{T('2019년 재수사',W/2,330,52,{w:500,ls:4});A(on('law_3_1',.5),()=>S('결정적 단서, 아직',W/2,480,150))})},
 end(a,b){bg('memorial',a,E('end_2'),{z0:1,z1:1.12,br:.68});bg('dawn',E('end_2'),E('end_4'),{z0:1.02,z1:1.1,br:.62});
  mid2('end_0','end_1','2026년 3월','35주기');A(on('end_1',.5)*(1-on('end_2',.4)),()=>{T('다섯 아버지 가운데',W/2,330,52,{w:500});A(on('end_1_1',.4),()=>S('세 분이 별세',W/2,480,150))});
- A(on('end_3',.8)*(1-on('end_4',.5)),()=>{kidsRow(W/2,830,230,.9);S('놀러 나가던 아들의 뒷모습이',W/2,290,100);A(on('end_3_1',.6),()=>S('지금도 눈에 아른거린다',W/2,430,100))});
+ A(on('end_3',.8)*(1-on('end_4',.5)),()=>{kidsRow(W/2,800,210,.9);S('놀러 나가던 아들의 뒷모습이',W/2,290,100);A(on('end_3_1',.6),()=>S('지금도 눈에 아른거린다',W/2,430,100))});
  A(on('end_4',.5)*(1-on('end_5',.4)),()=>{bg('flyers',E('end_4'),b,{br:.5});S('11년 동안, 온 나라가',W/2,430,140)});
  A(on('end_5',.7),()=>{bg('mountain',E('end_5'),b+2,{z0:1.02,z1:1.1,br:.75});A(on('end_5_1',.6),()=>S('그 산에 있었다',W/2,430,170))})},
 outro(a,b){dark(1);bg('mountain',a-1,b+2,{z0:1.1,z1:1.14,br:.38});A(io((t-a-.3)/.6),()=>{S('무엇이 가장 큰',W/2,350,120);S('실수였을까?',W/2,520,150,{c:RED})});const e=E('outro_1')+2.3;A(io((t-e)/.5),()=>{T('자료: 국민일보 · 경향신문 · 한국일보 · SBS · 서울경제 · 머니투데이 · 이데일리 · MBC 등 보도',W/2,800,32,{w:500,c:'#d5dadb'});T('2027년 1월 1일까지 나온 보도 기준 · 배경 이미지와 음성은 AI로 제작했습니다',W/2,855,32,{w:500,c:'#d5dadb'})})}};
@@ -115,5 +115,5 @@ window.seek=function(x){t=x;AI=0;g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.f
 window.init=async function(tl,names){TL=tl;await Promise.all(['800 20px NM','500 20px P','700 20px P','900 20px P'].map(f=>document.fonts.load(f,'가A')));for(const n of names){const im=new Image();im.src=`img/${n}.png`;try{await im.decode();IM[n]=im}catch(e){}}
  let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;for(let k=0;k<6;k++){const q=document.createElement('canvas');q.width=1100;q.height=650;const x=q.getContext('2d'),d=x.createImageData(1100,650);for(let i=0;i<d.data.length;i+=4){d.data[i]=d.data[i+1]=d.data[i+2]=r()*255;d.data[i+3]=255}x.putImageData(d,0,0);NOISE.push(q)}return Object.keys(IM)};
 </script>
-<script>window.thumb=function(){t=0;g.globalAlpha=1;g.fillStyle='#04070a';g.fillRect(0,0,W,H);bg('mountain',-5,99,{z0:1.02,z1:1.02,br:.8,hold:1,sa:.25});const q=g.createLinearGradient(0,0,0,H);q.addColorStop(0,'rgba(0,0,0,.35)');q.addColorStop(1,'rgba(0,0,0,.45)');g.fillStyle=q;g.fillRect(0,0,W,H);kidsRow(1400,800,390);ring(1400,615,430,290,1,18,2);
+<script>window.thumb=function(){t=0;g.globalAlpha=1;g.fillStyle='#04070a';g.fillRect(0,0,W,H);bg('mountain',-5,99,{z0:1.02,z1:1.02,br:.8,hold:1,sa:.25});const q=g.createLinearGradient(0,0,0,H);q.addColorStop(0,'rgba(0,0,0,.35)');q.addColorStop(1,'rgba(0,0,0,.45)');g.fillStyle=q;g.fillRect(0,0,W,H);kidsRow(1400,705,285);ring(1400,560,465,262,1,18,2);
 S('11년 뒤,',90,330,170,{a:'left',c:'#fff'});S('그 산에서',90,570,210,{a:'left',c:RED});S('발견됐다',90,810,190,{a:'left',c:'#fff'})}</script>
