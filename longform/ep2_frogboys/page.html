@@ -1,0 +1,119 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:NM;src:url(NM.ttf)}@font-face{font-family:P;font-weight:500;src:url(Pretendard-Medium.otf)}@font-face{font-family:P;font-weight:700;src:url(Pretendard-Bold.otf)}@font-face{font-family:P;font-weight:900;src:url(Pretendard-Black.otf)}
+body{margin:0;background:#000}canvas{display:block}</style><canvas id=c width=1920 height=1080></canvas><script>
+const c=document.getElementById('c'),g=c.getContext('2d'),W=1920,H=1080,RED='#e8392b',IV='#f2ede2',DIM='#a9b0b3';
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ez=x=>1-Math.pow(1-cl(x),3),io=x=>{x=cl(x);return x*x*(3-2*x)},hash=n=>{let s=Math.sin(n*127.1+3.3)*43758.5453;return s-Math.floor(s)};
+let AI=0,TL,IM={},NOISE=[],t=0;
+const E=k=>TL.ev[k], on=(k,d=.5,o=0)=>io((t-E(k)-o)/d);
+function A(a,f){if(a<=.002)return;g.save();g.globalAlpha*=cl(a);f();g.restore()}
+function T(s,x,y,sz,o={}){g.font=`${o.w||700} ${sz}px ${o.f||'P'}`;g.textAlign=o.a||'center';g.textBaseline='middle';g.fillStyle=o.c||IV;g.letterSpacing=(o.ls||0)+'px';if(o.sh!==0){g.shadowColor='rgba(0,0,0,.85)';g.shadowBlur=o.sh||22}g.fillText(s,x,y);g.shadowBlur=0;const w=g.measureText(s).width;g.letterSpacing='0px';return w}
+const S=(s,x,y,sz,o={})=>T(s,x,y,sz,{f:'NM',w:800,...o});
+// 배경: a~b 동안 천천히 확대/이동
+function bg(n,a,b,o={}){const im=IM[n];const k=io((t-a)/.9)*(o.hold?1:1-io((t-b+.0)/.9));if(k<=0||!im)return;AI=Math.max(AI,k);const u=(t-a)/(b-a+1),z=(o.z0||1.04)+((o.z1||1.14)-(o.z0||1.04))*u,px=(o.px||0)*(u-.5),py=(o.py||0)*(u-.5);
+ const ih=im.height-14,s=Math.max(W/im.width,H/ih)*z;g.save();g.globalAlpha=k;g.filter=`brightness(${o.br||.62}) saturate(${o.sa??.6}) contrast(1.08)`;g.drawImage(im,0,0,im.width,ih,W/2-im.width*s/2+px,H/2-ih*s/2+py,im.width*s,ih*s);g.restore()}
+function dark(a){g.fillStyle=`rgba(4,7,9,${a})`;g.fillRect(0,0,W,H)}
+function helix(cx,cy,len,amp,al,rot=0){A(al,()=>{g.translate(cx,cy);g.rotate(rot);const n=46;for(let i=0;i<n;i++){const x=(i/(n-1)-.5)*len,p=i*.36+t*1.1,y1=Math.sin(p)*amp,y2=-y1,z=Math.cos(p),fade=Math.sin(Math.PI*i/(n-1));
+ g.globalAlpha=Math.min(1,al*2)*fade*(.25+.25*(z+1)/2);g.strokeStyle=i%7==3?RED:'#8fb3bd';g.lineWidth=3;g.beginPath();g.moveTo(x,y1);g.lineTo(x,y2);g.stroke();
+ for(const[q,zz]of[[y1,z],[y2,-z]]){g.globalAlpha=Math.min(1,al*2)*fade*(.45+.5*(zz+1)/2);g.fillStyle=i%7==3?RED:'#cfe4ea';g.beginPath();g.arc(x,q,5+4*(zz+1)/2,0,7);g.fill()}}})}
+function bands(x,y,w,h,seed,o={}){g.fillStyle='rgba(8,14,17,.88)';g.fillRect(x,y,w,h);g.strokeStyle=o.st||'rgba(190,215,222,.45)';g.lineWidth=2;g.strokeRect(x,y,w,h);for(let i=0;i<15;i++){const yy=y+20+hash(seed*50+i)*(h-44),tk=5+hash(seed*70+i)*9;g.globalAlpha=(.35+.65*hash(seed*90+i));g.fillStyle=o.c||'#cfe4ea';g.fillRect(x+18,yy,w-36,tk)}g.globalAlpha=1}
+// 손으로 그린 듯한 붉은 원
+function ring(x,y,rx,ry,p,lw=9,sd=1){if(p<=0)return;for(let pass=0;pass<3;pass++){g.strokeStyle=RED;g.globalAlpha=pass?.45:.95;g.lineWidth=lw*(pass?.5:1);g.lineCap='round';g.beginPath();const n=90;for(let i=0;i<=n*1.06*cl(p);i++){const a=-2.1+i/n*6.283,r=1+.02*Math.sin(a*2+sd+pass)+(i/n-.5)*.05+(hash(i+pass*99+sd)-.5)*.008;const X=x+Math.cos(a)*rx*r,Y=y+Math.sin(a)*ry*r;i?g.lineTo(X,Y):g.moveTo(X,Y)}g.stroke()}g.globalAlpha=1}
+function man(x,y,s,al=1){const im=IM.cutout;if(im)A(al,()=>{const h=690*s,w=h*im.width/im.height;g.shadowColor='rgba(0,0,0,.7)';g.shadowBlur=30;g.drawImage(im,x-w/2,y-h/2,w,h)})}
+// 수직 주차타워: 아래를 내려다보는 통로
+function shaft(a){const cx=W/2,cy=450,u=(t-a)*.09;for(let i=0;i<16;i++){const d=i+1-(u%1),k=1.75/Math.pow(1.27,d),w=1150*k,h=720*k,l=Math.max(0,1-d/13);g.fillStyle=`rgb(${8+46*l},${13+54*l},${16+58*l})`;g.fillRect(cx-w,cy-h,2*w,2*h);g.strokeStyle=`rgba(150,175,182,${.5*l})`;g.lineWidth=1+14*k;g.strokeRect(cx-w,cy-h,2*w,2*h);g.fillStyle=`rgba(4,7,9,${.75*l+.1})`;g.fillRect(cx-w*.93,cy-h*.9,2*w*.93,2*h*.9)}
+ g.strokeStyle='rgba(140,165,172,.35)';for(const s of[-1,1])for(const q of[.45,.62]){g.lineWidth=5;g.beginPath();g.moveTo(cx+s*1150*1.5*q,cy-720*1.5);g.lineTo(cx+s*30*q,cy-18);g.moveTo(cx+s*1150*1.5*q,cy+720*1.5);g.lineTo(cx+s*30*q,cy+18);g.stroke()}const r=g.createRadialGradient(cx,cy,10,cx,cy,560);r.addColorStop(0,'rgba(2,4,5,.97)');r.addColorStop(1,'rgba(2,4,5,.1)');g.fillStyle=r;g.fillRect(0,0,W,H)}
+function stamp(s,x,y,p,sz=150){if(p<=0)return;A(cl(p*3),()=>{g.translate(x,y);g.rotate(-.12);const k=1+1.2*Math.pow(1-cl(p),4);g.scale(k,k);g.font=`900 ${sz}px P`;const w=g.measureText(s).width+80;g.strokeStyle=RED;g.lineWidth=11;g.strokeRect(-w/2,-sz*.72,w,sz*1.44);T(s,0,6,sz,{w:900,c:RED,sh:0})})}
+function chip(s,x,y,al,col=RED){A(al,()=>{g.font='700 34px P';const w=g.measureText(s).width+48;g.fillStyle=col;g.fillRect(x-w/2,y-31,w,62);T(s,x,y+2,34,{sh:0,c:'#fff'})})}
+function line(x1,y1,x2,y2,p,c=IV,w=4){if(p<=0)return;g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.moveTo(x1,y1);g.lineTo(x1+(x2-x1)*p,y1+(y2-y1)*p);g.stroke()}
+function building(al,scan,hit,ringP){A(al,()=>{const C=14,Rr=7,w=78,h=78,gx=22,gy=20,x0=W/2-(C*(w+gx)-gx)/2,y0=130;g.fillStyle='rgba(9,14,18,.9)';g.fillRect(x0-40,y0-40,C*(w+gx)-gx+80,Rr*(h+gy)-gy+80);
+ for(let r=0;r<Rr;r++)for(let k=0;k<C;k++){const i=r*C+k,x=x0+k*(w+gx),y=y0+r*(h+gy),d=scan*(C*Rr)-i,done=d>0,now=d>0&&d<5,is=r==3&&k==9;g.fillStyle=now?'#e9f6fa':done?'#39616c':'#172329';if(is&&hit>0)g.fillStyle=RED;if(!is&&hit>0)g.globalAlpha=al*(1-.55*hit);g.fillRect(x,y,w,h);g.globalAlpha=al;g.strokeStyle='rgba(0,0,0,.5)';g.lineWidth=3;g.beginPath();g.moveTo(x+w/2,y);g.lineTo(x+w/2,y+h);g.stroke();if(is&&hit>0){g.shadowColor=RED;g.shadowBlur=50*hit;g.fillRect(x,y,w,h);g.shadowBlur=0}}
+ const x=x0+9*(w+gx)+w/2,y=y0+3*(h+gy)+h/2;ring(x,y,92,88,ringP,10,4)})}
+// 산 그래픽: 아래쪽 저수지만 훑고 위쪽은 비어 있는 수색 범위
+function ridge(seed,base,amp){const q=[];for(let x=0;x<=W;x+=12){const u=x/W;q.push([x,base-amp*Math.pow(Math.sin(Math.PI*cl(u*1.04-.02)),1.4)*(1+.09*Math.sin(u*13+seed)+.05*Math.sin(u*31+seed*2)+.02*Math.sin(u*83+seed))])}return q}
+const RD=ridge(1.3,800,610);
+const hill=()=>{g.beginPath();g.moveTo(0,H);RD.forEach(p=>g.lineTo(...p));g.lineTo(W,H);g.closePath()};
+function mt(al,f){A(al,()=>{dark(1);hill();const q=g.createLinearGradient(0,180,0,900);q.addColorStop(0,'#2b4449');q.addColorStop(1,'#0e1a1d');g.fillStyle=q;g.fill();g.save();hill();g.clip();for(let k=0;k<420;k++){const x=hash(k)*W,y=230+hash(k+900)*680,s=10+hash(k+77)*16;g.fillStyle=`rgba(8,16,18,${.25+.3*hash(k+5)})`;g.beginPath();g.moveTo(x,y-s*1.7);g.lineTo(x-s*.7,y+s*.5);g.lineTo(x+s*.7,y+s*.5);g.fill()}f&&f();g.restore()})}
+const PX=[250,410,570,735,900,1065,1230,1395,1560];
+function ponds(p,lab){PX.forEach((x,i)=>{const y=800+14*Math.sin(i*2.1),k=cl(p*9-i),on=ez(k);g.fillStyle='#0a1113';g.beginPath();g.ellipse(x,y,62,19,0,0,7);g.fill();g.fillStyle=`rgba(110,178,196,${.85*(1-on)})`;g.beginPath();g.ellipse(x,y,58*(1-.6*on),16*(1-.6*on),0,0,7);g.fill();if(k>=1){g.strokeStyle=RED;g.lineWidth=6;g.beginPath();g.moveTo(x-18,y-14);g.lineTo(x+18,y+14);g.moveTo(x+18,y-14);g.lineTo(x-18,y+14);g.stroke()}})}
+function kidsRow(x,y,h,al=1,light=1){const im=light?IM.kids_w:IM.kids_b;if(im)A(al,()=>{const w=h*im.width/im.height;g.drawImage(im,x-w/2,y-h,w,h)})}
+function tag(k,e,s,p){A(on(k,.5)*(1-on(e,.4)),()=>{line(190,330,190,600,ez((t-E(k))/.6),RED,8);S(s,230,400,112,{a:'left'});T(p,234,535,54,{a:'left',w:500,c:'#d5dadb'})})}
+function mid2(k,e,a,b,o={}){A(on(k,.5)*(e?1-on(e,.4):1),()=>{T(a,W/2,330,52,{w:500,ls:5});S(b,W/2,480,o.sz||170,{c:o.c||IV})})}
+function num(k,d,v){return Math.round(v*ez((t-E(k)-.2)/d)).toLocaleString('ko-KR')}
+const SC={
+hook(a,b){bg('reservoir',a-1,E('hook_1'),{z1:1.16,br:.75});
+ A(on('hook_0',.6)*(1-on('hook_0_1',.3)),()=>S('1991년',W/2,440,210));
+ mt(on('hook_0_1',.5)*(1-on('hook_1',.5)),()=>ponds((t-E('hook_0_1')-.3)/2.3));A(on('hook_0_1',.5)*(1-on('hook_1',.5)),()=>{S('저수지 아홉 곳',W/2,330,120)});
+ bg('dawn',E('hook_1'),E('hook_2'),{br:.55});A(on('hook_1',.6)*(1-on('hook_2',.4)),()=>{kidsRow(W/2,790,370);S('사라진 다섯 아이',W/2,270,110)});
+ bg('flyers',E('hook_2'),E('hook_3'),{z0:1.15,z1:1.03,br:.75});A(on('hook_2',.5)*(1-on('hook_3',.4)),()=>{S('수십만 명 동원',W/2,390,140);A(on('hook_2_1',.4),()=>T('전국에 뿌려진 실종 전단',W/2,540,56,{w:500}))});
+ A(on('hook_3',.5)*(1-on('hook_4',.5)),()=>{dark(.97);[['물속','hook_3_1',.1],['다른 도시','hook_3_1',1.0]].forEach(([s,k,o],i)=>A(on(k,.3,o),()=>{const x=i?1300:620;S(s,x,440,140,{c:'#8f999c'});line(x-230,440,x+230,440,ez((t-E(k)-o-.35)/.35),RED,11)}))});
+ mt(on('hook_4',.6),()=>{});A(on('hook_4_1',.6,.6),()=>ring(1130,430,120,95,ez((t-E('hook_4_1')-.7)/.7),12,2));A(on('hook_4_1',.5,1.2),()=>S('바로 그 산',W/2,690,120))},
+title(a,b){dark(1);bg('mountain',a,b,{z0:1,z1:1.1,br:.6,hold:1});A(io((t-a)/.5),()=>kidsRow(1400,760,330));ring(1400,600,360,245,ez((t-a-1)/.9),13,2);
+ A(io((t-a)/.25),()=>{T('미제사건 5분 정리',150,290,38,{a:'left',c:DIM,ls:3});S('그 산에',150,430,170,{a:'left'});S('있었다',150,620,190,{a:'left',c:RED})});A(io((t-a-1.4)/.6),()=>T('개구리소년, 왜 11년을 못 찾았나',155,780,50,{a:'left',w:500}))},
+day(a,b){bg('village',a,E('day_2'),{px:-50,br:.72});bg('trail',E('day_2'),E('day_3'),{z1:1.2,br:.72});bg('creek',E('day_3'),E('day_4'),{br:.72});bg('mountain',E('day_4'),E('day_5'),{z0:1.15,z1:1.04,br:.55});bg('shoes',E('day_5'),b,{z0:1,z1:1.14,br:.68});
+ A(io((t-a)/.5)*(1-on('day_2',.4)),()=>{line(190,330,190,600,ez((t-a)/.6),RED,8);S('1991. 3. 26.',230,400,130,{a:'left'});A(on('day_1',.5),()=>T('지방선거일 · 임시 공휴일',234,540,54,{a:'left',w:500,c:'#d5dadb'}))});
+ tag('day_2','day_3','초등학생 다섯 명','대구 와룡산으로');A(on('day_3',.5)*(1-on('day_4',.4)),()=>S('“도롱뇽 알 찾으러”',W/2,430,140));
+ A(on('day_4',.5)*(1-on('day_5',.4)),()=>{A(1-.65*on('day_4_1',.5),()=>T('도롱뇽 알',W/2,310,70,{w:700}));A(on('day_4_1',.5),()=>{line(W/2,365,W/2,425,1,IV,4);S('개구리소년',W/2,530,180)})});
+ A(on('day_5_1',.6),()=>S('돌아오지 않았다',W/2,300,130))},
+water(a,b){A(1-on('water_2',.4),()=>{dark(1);bg('mountain',a,E('water_2'),{br:.3});A(on('water_0',.5)*(1-on('water_1',.4)),()=>{S('왜, 11년이나',W/2,370,120);S('못 찾았을까?',W/2,530,170,{c:RED})});A(on('water_1',.4),()=>{T('첫 번째 이유',W/2,340,52,{w:500,ls:6});S('수색의 방향',W/2,480,170)})});
+ bg('creek',E('water_2'),E('water_3'),{z0:1.15,z1:1.05,br:.7});A(on('water_2',.5)*(1-on('water_3',.4)),()=>S('도롱뇽 알  →  물가',W/2,430,130));
+ mt(on('water_3',.5)*(1-on('water_4',.4)),()=>ponds((t-E('water_3')-.6)/2.6));A(on('water_3',.5)*(1-on('water_4',.4)),()=>{const n=Math.floor(cl((t-E('water_3')-.6)/2.6)*9);S(`${n} / 9`,W/2,330,170);T('물을 빼낸 저수지',W/2,460,48,{w:500})});
+ bg('drained',E('water_4'),E('water_5'),{z0:1,z1:1.12,br:.7});A(on('water_4',.4)*(1-on('water_5',.4)),()=>S('없었다',W/2,430,210,{c:RED}));
+ bg('lights',E('water_5'),E('water_7'),{z1:1.14,br:.85});A(on('water_5',.5)*(1-on('water_6',.3)),()=>{T('당시 수사를 지휘한',W/2,360,54,{w:500});S('경찰 간부의 말',W/2,480,130)});
+ A(on('water_6',.4)*(1-on('water_7',.4)),()=>{dark(.35);S('저수지 중심의 수색,',W/2,370,120);A(on('water_6_1',.4),()=>S('가장 부끄럽다',W/2,540,150,{c:RED}))});
+ mt(on('water_7',.5),()=>{ponds(1);const k=ez((t-E('water_7')-.4)/1.2);g.fillStyle=`rgba(232,57,43,${.34*k})`;g.fillRect(0,205,W,190);g.setLineDash([18,14]);line(0,395,W,395,k,RED,5);g.setLineDash([])});A(on('water_7',.5,.5),()=>{S('8부 능선',W/2,320,110);T('제대로 수색했다면 더 일찍',W/2,560,54,{w:500})})},
+nation(a,b){bg('truck',E('nation_2'),E('nation_3'),{px:80,z0:1.1,z1:1.14,br:.75});bg('flyers',E('nation_3'),E('nation_4'),{z0:1.02,z1:1.14,br:.6});bg('phone',E('nation_5'),b,{z1:1.18,br:.72});
+ A(1-on('nation_1',.4),()=>{dark(1);bg('dawn',a,E('nation_1'),{br:.35});T('두 번째 이유',W/2,340,52,{w:500,ls:6});A(on('nation_0_1',.5),()=>S('산 밖으로 향한 시선',W/2,480,140))});
+ A(on('nation_1',.5)*(1-on('nation_2',.4)),()=>{dark(1);const k=on('nation_1_1',.5);for(const[x,h,s,al]of[[570,'비판','초기에 단순 가출로 무게',1],[1350,'법원','범죄 가능성 배제로 볼 수 없어',k]])A(al,()=>{g.fillStyle='rgba(20,30,35,.95)';g.fillRect(x-350,270,700,360);g.fillStyle=x<900?RED:'#6f97a3';g.fillRect(x-350,270,700,9);S(h,x,400,100);T(s,x,530,44,{w:500,c:'#d5dadb'})})});
+ tag('nation_2','nation_3','생업을 접은 부모들','아이들 사진을 걸고 전국으로');
+ A(on('nation_3',.5)*(1-on('nation_4',.4)),()=>{T('1993년 보도 기준',W/2,215,40,{w:500,c:DIM});T('실종 전단',W/2,310,50,{w:500});S(num('nation_3',2.4,787)+'만 장',W/2,430,170);A(on('nation_3_1',.5),()=>T('현상금  4,200만 원',W/2,610,68,{c:'#ffcf5c'}))});
+ A(on('nation_4',.4)*(1-on('nation_5',.4)),()=>{dark(1);const r=.9+.1*hash(Math.floor(t*14)),q=g.createRadialGradient(W/2,430,60,W/2,430,820);q.addColorStop(0,`rgba(205,200,180,${.34*r})`);q.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=q;g.fillRect(0,0,W,H);g.strokeStyle='rgba(230,225,205,.5)';g.lineWidth=3;g.strokeRect(460,180,1000,560);T('1992년 개봉',W/2,350,46,{w:500});S('영화가 된 사건',W/2,470,130)});
+ A(on('nation_5',.5)*(1-on('nation_6',.4)),()=>{A(1-on('nation_5_1',.3),()=>S('커지는 관심',W/2,430,140));A(on('nation_5_1',.3),()=>{S('거짓 제보',W/2,370,140,{c:RED});A(on('nation_5_1',.3,.8),()=>S('장난 전화',W/2,550,140,{c:RED}))})});
+ A(on('nation_6',.5),()=>{T('접수된 제보',W/2,290,50,{w:500});S(num('nation_6',1.4,570)+'여 건',W/2,420,180);A(on('nation_6_1',.5),()=>S('결정적 단서  0',W/2,610,110,{c:RED}))})},
+father(a,b){bg('archive',E('father_1'),E('father_2'),{br:.4});bg('floor',E('father_3'),E('father_5'),{z0:1.02,z1:1.18,br:.72});bg('chair',E('father_5'),b,{z0:1,z1:1.14,br:.72});
+ A(1-on('father_1',.4),()=>{dark(1);S('1996년',W/2,440,240,{c:RED})});
+ A(on('father_1',.5)*(1-on('father_2',.4)),()=>{T('한 심리학 박사의 주장',W/2,340,52,{w:500});S('“범인을 안다”',W/2,480,160)});
+ A(on('father_2',.5)*(1-on('father_3',.4)),()=>{dark(1);man(W/2,470,1.02);ring(W/2,475,235,400,ez((t-E('father_2')-.2)/.9),12,2);A(on('father_2_1',.3,.7),()=>{dark(.35);S('실종된 아이의 아버지',W/2,440,150,{c:IV})})});
+ A(on('father_3',.5)*(1-on('father_4',.3)),()=>A(on('father_3_1',.4),()=>S('집 안까지 파냈다',W/2,400,150)));A(on('father_4',.3)*(1-on('father_5',.4)),()=>{dark(.5);S('아무것도 없었다',W/2,440,170,{c:RED})});
+ A(on('father_5',.5)*(1-on('father_6',.4)),()=>{T('누명을 쓴 아버지',W/2,330,52,{w:500});A(on('father_5_1',.5),()=>S('2001년, 별세',W/2,470,160))});
+ A(on('father_6',.5),()=>{T('아들이 발견되기',W/2,330,52,{w:500});A(on('father_6_1',.5),()=>S('11개월 전',W/2,480,190,{c:RED}))})},
+found(a,b){bg('forest',a,E('found_1'),{z1:1.12,br:.75});bg('acorns',E('found_1'),E('found_2'),{z1:1.16,br:.75});bg('forest',E('found_2'),E('found_3'),{z0:1.2,z1:1.08,br:.6});
+ A(on('found_0',.5)*(1-on('found_1',.4)),()=>S('2002. 9. 26.',W/2,440,190));A(on('found_1_1',.6)*(1-on('found_2',.4)),()=>{S('산속에서, 유골 발견',W/2,430,130)});
+ mid2('found_2','found_3','실종된 지','11년 6개월 만');
+ mt(on('found_3',.6),()=>{});A(on('found_3',.5,.3),()=>{const x1=700,y1=640,x2=1180,y2=420,k=on('found_4_1',1.2);g.fillStyle=IV;g.beginPath();g.arc(x1,y1,13,0,7);g.fill();T('사라진 곳',x1,y1+52,40,{w:700});g.setLineDash([16,13]);line(x1,y1,x2,y2,k,'#ffcf5c',6);g.setLineDash([]);ring(x2,y2,62,54,ez((t-E('found_3')-.6)/.7),9,2);g.fillStyle=RED;g.beginPath();g.arc(x2,y2,14,0,7);g.fill();T('세방골',x2+150,y2-10,50);A(k,()=>S('약 2km',870,470,84,{c:'#ffcf5c'}));T('이해를 돕기 위한 그림 · 실제 지형과 다름',W/2,860,28,{w:500,c:DIM})})},
+dispute(a,b){bg('forest',a,E('dispute_3'),{z0:1.02,z1:1.2,br:.5});bg('lab',E('dispute_4'),E('dispute_5'),{br:.55});bg('mountain',E('dispute_6'),b,{br:.5});
+ A(on('dispute_0',.5)*(1-on('dispute_1',.4)),()=>S('끝나지 않은 논란',W/2,440,150));
+ A(on('dispute_1',.5)*(1-on('dispute_2',.4)),()=>{T('법의학자 없이 먼저 발굴',W/2,340,56,{w:500});A(on('dispute_1_1',.5),()=>S('현장 훼손 지적',W/2,480,160,{c:RED}))});
+ const two=(k1,k2,A1,A2,c1=RED,c2='#6f97a3')=>[[570,A1,k1,c1],[1350,A2,k2,c2]].forEach(([x,[h,s],k,c])=>A(k,()=>{g.fillStyle='rgba(14,21,25,.93)';g.fillRect(x-350,270,700,360);g.fillStyle=c;g.fillRect(x-350,270,700,9);T(h,x,365,46,{w:500,c:'#d5dadb'});S(s,x,495,88)}));
+ A(on('dispute_2',.5)*(1-on('dispute_3',.4)),()=>{dark(.5);two(1,on('dispute_2_1',.5),['법원','증거 부족'],['법의학팀','정보 손실에 유감'],'#6f97a3',RED)});
+ mid2('dispute_3','dispute_4','경찰의 첫 추정','저체온사');
+ A(on('dispute_3',.5)*(1-on('dispute_4',.4)),()=>T('추운 날씨에 길을 잃었을 가능성',W/2,640,46,{w:500,c:DIM}));
+ A(on('dispute_4',.5)*(1-on('dispute_5',.4)),()=>{T('경북대 법의학팀',W/2,320,52,{w:500,ls:4});stamp('타살',W/2,500,(t-E('dispute_4_1')-1.5)/.35,170)});
+ A(on('dispute_5',.5)*(1-on('dispute_6',.4)),()=>{dark(1);T('2022년',W/2,190,48,{w:500,c:DIM});two(1,on('dispute_5_1',.5),['당시 수사 간부','“저체온사”'],['유족 측','“터무니없다”'],'#6f97a3',RED)});
+ A(on('dispute_6',.5),()=>{S('그날, 무슨 일이',W/2,370,120);A(on('dispute_6_1',.5),()=>S('있었던 걸까',W/2,530,150,{c:RED}))})},
+law(a,b){bg('clockimg',a,E('law_1'),{z1:1.15,br:.5});bg('archive',E('law_3'),b,{z1:1.12,br:.55});mid2('law_0','law_1','2006년 3월','공소시효 만료',{c:RED});
+ A(on('law_1',.5)*(1-on('law_3',.4)),()=>{dark(1);const x0=260,x1=1660,y=500,X=v=>x0+(x1-x0)*(v-1991)/29;g.fillStyle='rgba(255,255,255,.13)';g.fillRect(x0,y-13,x1-x0,26);g.fillStyle=RED;g.fillRect(x0,y-13,(X(2006)-x0)*io((t-E('law_1'))/1.3),26);
+  const m=(v,s,al,c)=>A(al,()=>{g.fillStyle=c;g.fillRect(X(v)-3,y-42,6,84);S(v,X(v),y+95,76,{c});T(s,X(v),y+165,36,{w:500,c:'#d5dadb'})});m(1991,'실종',1,IV);m(2006,'시효 만료',on('law_1',.5,1),RED);m(2015,'살인죄 시효 폐지',on('law_1',.5,.5),'#ffcf5c');
+  A(on('law_1_1',.5),()=>{T('소급 적용 안 됨',(X(2006)+X(2015))/2,y-95,46,{c:'#ffcf5c'});g.setLineDash([12,10]);line(X(2015)-10,y-45,X(2006)+10,y-45,on('law_1_1',.8),'#ffcf5c',5);g.setLineDash([])});A(on('law_2_1',.5),()=>S('찾아도, 처벌은 어렵다',W/2,250,110))});
+ A(on('law_3',.5),()=>{T('2019년 재수사',W/2,330,52,{w:500,ls:4});A(on('law_3_1',.5),()=>S('결정적 단서, 아직',W/2,480,150))})},
+end(a,b){bg('memorial',a,E('end_2'),{z0:1,z1:1.12,br:.68});bg('dawn',E('end_2'),E('end_4'),{z0:1.02,z1:1.1,br:.62});
+ mid2('end_0','end_1','2026년 3월','35주기');A(on('end_1',.5)*(1-on('end_2',.4)),()=>{T('다섯 아버지 가운데',W/2,330,52,{w:500});A(on('end_1_1',.4),()=>S('세 분이 별세',W/2,480,150))});
+ A(on('end_3',.8)*(1-on('end_4',.5)),()=>{kidsRow(W/2,830,230,.9);S('놀러 나가던 아들의 뒷모습이',W/2,290,100);A(on('end_3_1',.6),()=>S('지금도 눈에 아른거린다',W/2,430,100))});
+ A(on('end_4',.5)*(1-on('end_5',.4)),()=>{bg('flyers',E('end_4'),b,{br:.5});S('11년 동안, 온 나라가',W/2,430,140)});
+ A(on('end_5',.7),()=>{bg('mountain',E('end_5'),b+2,{z0:1.02,z1:1.1,br:.75});A(on('end_5_1',.6),()=>S('그 산에 있었다',W/2,430,170))})},
+outro(a,b){dark(1);bg('mountain',a-1,b+2,{z0:1.1,z1:1.14,br:.38});A(io((t-a-.3)/.6),()=>{S('무엇이 가장 큰',W/2,350,120);S('실수였을까?',W/2,520,150,{c:RED})});const e=E('outro_1')+2.3;A(io((t-e)/.5),()=>{T('자료: 국민일보 · 경향신문 · 한국일보 · SBS · 서울경제 · 머니투데이 · 이데일리 · MBC 등 보도',W/2,800,32,{w:500,c:'#d5dadb'});T('2027년 1월 1일까지 나온 보도 기준 · 배경 이미지와 음성은 AI로 제작했습니다',W/2,855,32,{w:500,c:'#d5dadb'})})}};
+const LAB={hook:'',title:'',day:'1991 · 그날',water:'이유 1 · 수색의 방향',nation:'이유 2 · 산 밖의 시선',father:'1996 · 누명',found:'2002 · 발견',dispute:'엇갈린 결론',law:'공소시효',end:'35년',outro:''};
+window.seek=function(x){t=x;AI=0;g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.fillStyle='#04070a';g.fillRect(0,0,W,H);
+ TL.scenes.forEach(([n,a,b],i)=>{if(t>=a&&t<b){g.save();SC[n](a,b);g.restore();
+  // 비네트
+  let v=g.createRadialGradient(W/2,H*.46,420,W/2,H*.46,1180);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,`rgba(0,0,0,${.3+.42*AI})`);g.globalCompositeOperation='multiply';g.fillStyle=v;g.fillRect(0,0,W,H);g.globalCompositeOperation='source-over';
+  if(LAB[n]){g.fillStyle=RED;g.fillRect(70,62,8,36);T(LAB[n],94,82,32,{a:'left',w:700,c:'#dfe3e3'})}
+  A(AI,()=>T('AI 생성 이미지 · 재연',1850,82,26,{a:'right',w:500,c:'rgba(255,255,255,.55)'}));
+  const f=Math.min(io((t-a)/.35),io((b-t)/.3));if(i&&f<1){g.fillStyle=`rgba(0,0,0,${1-f})`;g.fillRect(0,0,W,H)}}});
+ const q=TL.caps.find(k=>t>=k[0]&&t<k[1]);if(q){A(Math.min(1,(t-q[0])/.12),()=>{g.font='700 54px P';const w=g.measureText(q[2]).width;g.fillStyle='rgba(0,0,0,.58)';g.beginPath();g.roundRect(W/2-w/2-30,918,w+60,86,8);g.fill();T(q[2],W/2,963,54,{c:'#fff',sh:6})})}
+ const n=NOISE[Math.floor(t*12)%NOISE.length];g.globalAlpha=.07;g.globalCompositeOperation='overlay';g.drawImage(n,-hash(Math.floor(t*12))*200,-hash(Math.floor(t*12)+9)*200,2200,1300);g.globalCompositeOperation='source-over';g.globalAlpha=1;
+ const e=TL.dur-t;if(e<1.2){g.fillStyle=`rgba(0,0,0,${1-cl(e/1.2)})`;g.fillRect(0,0,W,H)}};
+window.init=async function(tl,names){TL=tl;await Promise.all(['800 20px NM','500 20px P','700 20px P','900 20px P'].map(f=>document.fonts.load(f,'가A')));for(const n of names){const im=new Image();im.src=`img/${n}.png`;try{await im.decode();IM[n]=im}catch(e){}}
+ let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;for(let k=0;k<6;k++){const q=document.createElement('canvas');q.width=1100;q.height=650;const x=q.getContext('2d'),d=x.createImageData(1100,650);for(let i=0;i<d.data.length;i+=4){d.data[i]=d.data[i+1]=d.data[i+2]=r()*255;d.data[i+3]=255}x.putImageData(d,0,0);NOISE.push(q)}return Object.keys(IM)};
+</script>
+<script>window.thumb=function(){t=0;g.globalAlpha=1;g.fillStyle='#04070a';g.fillRect(0,0,W,H);bg('mountain',-5,99,{z0:1.02,z1:1.02,br:.8,hold:1,sa:.25});const q=g.createLinearGradient(0,0,0,H);q.addColorStop(0,'rgba(0,0,0,.35)');q.addColorStop(1,'rgba(0,0,0,.45)');g.fillStyle=q;g.fillRect(0,0,W,H);kidsRow(1400,800,390);ring(1400,615,430,290,1,18,2);
+S('11년 뒤,',90,330,170,{a:'left',c:'#fff'});S('그 산에서',90,570,210,{a:'left',c:RED});S('발견됐다',90,810,190,{a:'left',c:'#fff'})}</script>
