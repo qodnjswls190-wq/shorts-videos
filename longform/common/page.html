@@ -1,0 +1,49 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:NM;src:url(NM.ttf)}@font-face{font-family:P;font-weight:500;src:url(Pretendard-Medium.otf)}@font-face{font-family:P;font-weight:700;src:url(Pretendard-Bold.otf)}@font-face{font-family:P;font-weight:900;src:url(Pretendard-Black.otf)}
+body{margin:0;background:#000}canvas{display:block}</style><canvas id=c width=1920 height=1080></canvas><script>
+const c=document.getElementById('c'),g=c.getContext('2d'),W=1920,H=1080,RED='#e8392b',IV='#f2ede2',DIM='#a9b0b3';
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ez=x=>1-Math.pow(1-cl(x),3),io=x=>{x=cl(x);return x*x*(3-2*x)},hash=n=>{let s=Math.sin(n*127.1+3.3)*43758.5453;return s-Math.floor(s)};
+let AI=0,TL,IM={},NOISE=[],t=0;
+const E=k=>TL.ev[k], on=(k,d=.5,o=0)=>io((t-E(k)-o)/d);
+function A(a,f){if(a<=.002)return;g.save();g.globalAlpha*=cl(a);f();g.restore()}
+function T(s,x,y,sz,o={}){g.font=`${o.w||700} ${sz}px ${o.f||'P'}`;g.textAlign=o.a||'center';g.textBaseline='middle';g.fillStyle=o.c||IV;g.letterSpacing=(o.ls||0)+'px';if(o.sh!==0){g.shadowColor='rgba(0,0,0,.85)';g.shadowBlur=o.sh||22}g.fillText(s,x,y);g.shadowBlur=0;const w=g.measureText(s).width;g.letterSpacing='0px';return w}
+const S=(s,x,y,sz,o={})=>T(s,x,y,sz,{f:'NM',w:800,...o});
+// 배경: a~b 동안 천천히 확대/이동
+function bg(n,a,b,o={}){const im=IM[n];const k=io((t-a)/.9)*(o.hold?1:1-io((t-b+.0)/.9));if(k<=0||!im)return;AI=Math.max(AI,k);const u=(t-a)/(b-a+1),z=(o.z0||1.04)+((o.z1||1.14)-(o.z0||1.04))*u,px=(o.px||0)*(u-.5),py=(o.py||0)*(u-.5);
+ const ih=im.height-14,s=Math.max(W/im.width,H/ih)*z;g.save();g.globalAlpha=k;g.filter=`brightness(${o.br||.62}) saturate(${o.sa??.6}) contrast(1.08)`;g.drawImage(im,0,0,im.width,ih,W/2-im.width*s/2+px,H/2-ih*s/2+py,im.width*s,ih*s);g.restore()}
+function dark(a){g.fillStyle=`rgba(4,7,9,${a})`;g.fillRect(0,0,W,H)}
+function helix(cx,cy,len,amp,al,rot=0){A(al,()=>{g.translate(cx,cy);g.rotate(rot);const n=46;for(let i=0;i<n;i++){const x=(i/(n-1)-.5)*len,p=i*.36+t*1.1,y1=Math.sin(p)*amp,y2=-y1,z=Math.cos(p),fade=Math.sin(Math.PI*i/(n-1));
+ g.globalAlpha=Math.min(1,al*2)*fade*(.25+.25*(z+1)/2);g.strokeStyle=i%7==3?RED:'#8fb3bd';g.lineWidth=3;g.beginPath();g.moveTo(x,y1);g.lineTo(x,y2);g.stroke();
+ for(const[q,zz]of[[y1,z],[y2,-z]]){g.globalAlpha=Math.min(1,al*2)*fade*(.45+.5*(zz+1)/2);g.fillStyle=i%7==3?RED:'#cfe4ea';g.beginPath();g.arc(x,q,5+4*(zz+1)/2,0,7);g.fill()}}})}
+function bands(x,y,w,h,seed,o={}){g.fillStyle='rgba(8,14,17,.88)';g.fillRect(x,y,w,h);g.strokeStyle=o.st||'rgba(190,215,222,.45)';g.lineWidth=2;g.strokeRect(x,y,w,h);for(let i=0;i<15;i++){const yy=y+20+hash(seed*50+i)*(h-44),tk=5+hash(seed*70+i)*9;g.globalAlpha=(.35+.65*hash(seed*90+i));g.fillStyle=o.c||'#cfe4ea';g.fillRect(x+18,yy,w-36,tk)}g.globalAlpha=1}
+// 손으로 그린 듯한 붉은 원
+function ring(x,y,rx,ry,p,lw=9,sd=1){if(p<=0)return;for(let pass=0;pass<3;pass++){g.strokeStyle=RED;g.globalAlpha=pass?.45:.95;g.lineWidth=lw*(pass?.5:1);g.lineCap='round';g.beginPath();const n=90;for(let i=0;i<=n*1.06*cl(p);i++){const a=-2.1+i/n*6.283,r=1+.02*Math.sin(a*2+sd+pass)+(i/n-.5)*.05+(hash(i+pass*99+sd)-.5)*.008;const X=x+Math.cos(a)*rx*r,Y=y+Math.sin(a)*ry*r;i?g.lineTo(X,Y):g.moveTo(X,Y)}g.stroke()}g.globalAlpha=1}
+function man(x,y,s,al=1){const im=IM.cutout;if(im)A(al,()=>{const h=690*s,w=h*im.width/im.height;g.shadowColor='rgba(0,0,0,.7)';g.shadowBlur=30;g.drawImage(im,x-w/2,y-h/2,w,h)})}
+function stamp(s,x,y,p,sz=150){if(p<=0)return;A(cl(p*3),()=>{g.translate(x,y);g.rotate(-.12);const k=1+1.2*Math.pow(1-cl(p),4);g.scale(k,k);g.font=`900 ${sz}px P`;const w=g.measureText(s).width+80;g.strokeStyle=RED;g.lineWidth=11;g.strokeRect(-w/2,-sz*.72,w,sz*1.44);T(s,0,6,sz,{w:900,c:RED,sh:0})})}
+function chip(s,x,y,al,col=RED){A(al,()=>{g.font='700 34px P';const w=g.measureText(s).width+48;g.fillStyle=col;g.fillRect(x-w/2,y-31,w,62);T(s,x,y+2,34,{sh:0,c:'#fff'})})}
+function line(x1,y1,x2,y2,p,c=IV,w=4){if(p<=0)return;g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.moveTo(x1,y1);g.lineTo(x1+(x2-x1)*p,y1+(y2-y1)*p);g.stroke()}
+
+const num=(k,d,v)=>Math.round(v*ez((t-E(k)-.2)/d)).toLocaleString('ko-KR');
+// 편별 scenes.js: V=[[키,[배경,옵션]|null,그리기(p)],...], LAB, HUD, thumb, THUMB
+let V=[],LAB={},HUD=()=>{},RUN=[];
+const big=(s,o={})=>()=>S(s,W/2,o.y||440,o.sz||160,{c:o.c||IV});
+const mid=(a,b,o={})=>()=>{T(a,W/2,330,52,{w:500,ls:4});S(b,W/2,480,o.sz||160,{c:o.c||IV})};
+const two=(a,b,o={})=>p=>{S(a,W/2,360,o.s1||120);A(io((p-(o.d??.5))/.5),()=>S(b,W/2,530,o.s2||150,{c:o.c||RED}))};
+const tag=(s,q)=>p=>{line(190,330,190,600,ez(p/.6),RED,8);S(s,230,400,112,{a:'left'});A(io((p-.3)/.5),()=>T(q,234,540,54,{a:'left',w:500,c:'#d5dadb'}))};
+const at=(k,d=.5)=>on(k,d);
+function prep(){const sc=k=>TL.scenes.find(([n])=>n==k.split('_')[0]);V.forEach((v,i)=>{const s=sc(v[0]),n=V[i+1];v.a=TL.ev[v[0]]??s[1];if(v[3])v.a+=v[3];v.s=s[0];v.first=!i||sc(V[i-1][0])!=s;if(v.first)v.a=s[1];v.b=n&&sc(n[0])==s?(TL.ev[n[0]]??n.a)+(n[3]||0):s[2]+2;v.last=!(n&&sc(n[0])==s)});
+ V.forEach(v=>{const r=RUN[RUN.length-1];if(v[1]&&r&&r.n==v[1][0]&&r.s==v.s&&r.b==v.a)r.b=v.b;else if(v[1])RUN.push({n:v[1][0],o:v[1][1]||{},a:v.a,b:v.b,s:v.s})})}
+function play(n,a,b){dark(1);RUN.forEach(r=>{if(r.s==n&&t>=r.a&&t<r.b+.9)bg(r.n,r.a==a?r.a-1:r.a,r.b,r.o)});V.forEach(v=>{if(v.s==n&&v[2]&&t>=v.a&&t<v.b+.35)A(io((t-v.a)/.45)*(v.last?1:1-io((t-v.b)/.35)),()=>v[2](t-v.a,v.b-v.a))})}
+window.seek=function(x){t=x;AI=0;g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.fillStyle='#04070a';g.fillRect(0,0,W,H);
+ TL.scenes.forEach(([n,a,b],i)=>{if(t>=a&&t<b){g.save();play(n,a,b);g.restore();
+  // 비네트
+  let v=g.createRadialGradient(W/2,H*.46,420,W/2,H*.46,1180);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,`rgba(0,0,0,${.3+.42*AI})`);g.globalCompositeOperation='multiply';g.fillStyle=v;g.fillRect(0,0,W,H);g.globalCompositeOperation='source-over';
+  if(LAB[n]){g.fillStyle=RED;g.fillRect(70,62,8,36);T(LAB[n],94,82,32,{a:'left',w:700,c:'#dfe3e3'})}
+  A(AI,()=>T('AI 생성 이미지 · 재연',1850,82,26,{a:'right',w:500,c:'rgba(255,255,255,.55)'}));
+  const f=Math.min(io((t-a)/.35),io((b-t)/.3));if(i&&f<1){g.fillStyle=`rgba(0,0,0,${1-f})`;g.fillRect(0,0,W,H)}}});
+ HUD();const q=TL.caps.find(k=>t>=k[0]&&t<k[1]);if(q){A(Math.min(1,(t-q[0])/.12),()=>{g.font='700 54px P';const w=g.measureText(q[2]).width;g.fillStyle='rgba(0,0,0,.58)';g.beginPath();g.roundRect(W/2-w/2-30,918,w+60,86,8);g.fill();T(q[2],W/2,963,54,{c:'#fff',sh:6})})}
+ const n=NOISE[Math.floor(t*12)%NOISE.length];g.globalAlpha=.07;g.globalCompositeOperation='overlay';g.drawImage(n,-hash(Math.floor(t*12))*200,-hash(Math.floor(t*12)+9)*200,2200,1300);g.globalCompositeOperation='source-over';g.globalAlpha=1;
+ const e=TL.dur-t;if(e<1.2){g.fillStyle=`rgba(0,0,0,${1-cl(e/1.2)})`;g.fillRect(0,0,W,H)}};
+window.init=async function(tl,names){TL=tl;prep();await Promise.all(['800 20px NM','500 20px P','700 20px P','900 20px P'].map(f=>document.fonts.load(f,'가A')));for(const n of names){const im=new Image();im.src=`img/${n}.png`;try{await im.decode();IM[n]=im}catch(e){}}
+ let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;for(let k=0;k<6;k++){const q=document.createElement('canvas');q.width=1100;q.height=650;const x=q.getContext('2d'),d=x.createImageData(1100,650);for(let i=0;i<d.data.length;i+=4){d.data[i]=d.data[i+1]=d.data[i+2]=r()*255;d.data[i+3]=255}x.putImageData(d,0,0);NOISE.push(q)}return Object.keys(IM)};
+</script><script src=/scenes.js></script>
