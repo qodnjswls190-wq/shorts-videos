@@ -1,0 +1,16 @@
+P={
+"lab":"1960s psychology laboratory room, desk with an old electrical panel with many switches, empty chair, dim light",
+"switches":"row of old metal toggle switches on a grey 1960s control panel, close up, red lamps",
+"wall":"plain wall with a closed door in a dim 1960s corridor, one lamp, unsettling",
+"yale":"old gothic university building at night, lit windows, bare trees, 1960s",
+"chair":"wooden chair with leather straps in an empty small room, single bulb, 1960s",
+"mic":"old microphone and papers on a desk in a dim laboratory, 1960s",
+"coat":"grey laboratory coat hanging on a hook in a dim corridor, 1960s",
+"bulb":"small red indicator lamp glowing on an old electrical machine, macro, dark",
+"board":"old university lecture room with empty seats and a blank chalkboard, dim",
+"phone":"black rotary telephone on a laboratory desk, lamp, 1960s, close up",
+"two":"three empty chairs in front of an old electrical panel, 1960s laboratory, dim light",
+"door":"open door with light coming in to a dark room, silhouette of a chair, hopeful",
+"files":"archive shelves full of old paper boxes and tape reels, dim light",
+"city":"crowdless modern office corridor at night, cold light, rows of desks",
+}

@@ -1,0 +1,22 @@
+{
+ "title": "239명이 탄 비행기가 사라졌다, 그리고 7시간을 더 날았다",
+ "first": "사라진 여객기",
+ "alts": [
+  "MH370, 마지막 신호는 오전 8시 19분",
+  "못 찾으면 0원, 다시 시작된 MH370 수색"
+ ],
+ "desc": "2014년 3월 8일, 말레이시아항공 MH370편이 레이더에서 사라졌습니다.\n위성에 남은 일곱 번의 신호와 12년이 넘은 수색을 정리했습니다.",
+ "notes": [
+  "실종 원인은 공식적으로 밝혀지지 않았습니다. 특정인을 원인으로 단정하지 않습니다.",
+  "수색 상황은 2026년 12월 31일까지 보도된 내용입니다.",
+  "지도의 경로와 곡선은 근사치입니다."
+ ],
+ "src": [
+  "https://www.atsb.gov.au/sites/default/files/media/5773565/operational-search-for-mh370_final_3oct2017.pdf",
+  "https://atsb.gov.au/publications/2014/considerations-on-defining-the-search-area-mh370",
+  "https://www.pbs.org/newshour/world/third-party-intervention-possible-in-malaysia-airlines-flight-370-mystery-report-says",
+  "https://interestingengineering.com/culture/search-for-missing-mh370-resumes",
+  "https://en.wikipedia.org/wiki/Malaysia_Airlines_Flight_370"
+ ],
+ "tags": "#MH370 #미스터리 #비행기"
+}

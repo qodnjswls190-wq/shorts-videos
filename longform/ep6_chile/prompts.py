@@ -1,0 +1,16 @@
+P={
+"desert":"atacama desert mountains at dusk, mining camp lights far away, vast, lonely",
+"drill":"tall drilling rig working at night in a rocky desert, floodlights, dust",
+"note":"small crumpled blank paper on dark rock, dirty, single beam of light, macro",
+"mine":"entrance of an old mine tunnel in a desert mountain, dark opening, rails, dust",
+"tunnel":"dark underground mine tunnel with rough rock walls, one weak lamp, dust in the air",
+"rock":"massive boulder blocking an underground mine tunnel, dust, weak light",
+"shaft":"looking up a narrow vertical rock shaft, tiny light at the top, darkness",
+"tuna":"single opened tin can of tuna and a spoon on a rock in the dark, one lamp, close up",
+"barrel":"old metal barrel with dark dirty water in an underground tunnel, reflection of a lamp",
+"camp":"tents and candles in a rocky desert at night, flags, campfire, empty, hopeful",
+"hole":"drill bit breaking through the rock ceiling of a dark tunnel, falling dust, beam of light",
+"capsule":"narrow steel rescue capsule cage hanging from a cable over a shaft at night, floodlights",
+"dawn":"desert mountains at sunrise, golden light, a rescue crane silhouette",
+"helmet":"old miner helmet with headlamp resting on a rock in the dark, lamp glowing, close up",
+}

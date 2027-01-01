@@ -46,4 +46,4 @@ window.seek=function(x){t=x;AI=0;g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.f
  const e=TL.dur-t;if(e<1.2){g.fillStyle=`rgba(0,0,0,${1-cl(e/1.2)})`;g.fillRect(0,0,W,H)}};
 window.init=async function(tl,names){TL=tl;prep();await Promise.all(['800 20px NM','500 20px P','700 20px P','900 20px P'].map(f=>document.fonts.load(f,'가A')));for(const n of names){const im=new Image();im.src=`img/${n}.png`;try{await im.decode();IM[n]=im}catch(e){}}
  let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;for(let k=0;k<6;k++){const q=document.createElement('canvas');q.width=1100;q.height=650;const x=q.getContext('2d'),d=x.createImageData(1100,650);for(let i=0;i<d.data.length;i+=4){d.data[i]=d.data[i+1]=d.data[i+2]=r()*255;d.data[i+3]=255}x.putImageData(d,0,0);NOISE.push(q)}return Object.keys(IM)};
-</script><script src=/scenes.js></script>
+</script><script src=/world.js></script><script src=/kit.js></script><script src=/scenes.js></script>

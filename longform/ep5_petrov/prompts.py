@@ -1,0 +1,15 @@
+P={
+"bunker":"1980s soviet underground command bunker, rows of empty consoles with small lights, dim red alarm light, long corridor of machines",
+"console":"1980s soviet control console with many buttons and blank glowing screens, close up, red light",
+"satellite":"old soviet satellite orbiting above earth at night, sun flare at the horizon, space",
+"forest":"remote soviet radar station domes in a dark pine forest at night, fog, distant lights",
+"silo":"missile silo hatch open in a snowy empty plain at night, cold light rising from it",
+"phone":"old black rotary telephone on a steel desk in a dark bunker, single lamp, close up",
+"clock":"old round wall clock on a concrete bunker wall, dim light, close up",
+"jet":"passenger airliner flying alone at night above clouds, moonlight, distant",
+"clouds":"high altitude clouds seen from space at sunrise, bright sun glare on cloud tops, earth curve",
+"ledger":"open old logbook and fountain pen on a steel desk, lamp light, blank pages",
+"apartment":"small old soviet apartment kitchen at dusk, empty table, one chair, window with bare trees",
+"potato":"small vegetable garden with potato plants and a shovel in the soil, grey russian countryside, overcast",
+"dawn":"quiet city skyline at sunrise, soft golden light, calm river, peaceful morning",
+}

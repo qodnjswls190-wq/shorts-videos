@@ -1,0 +1,17 @@
+P={
+"eiffel":"eiffel tower at night in fog, 1920s paris, street lamps, wet street, vintage",
+"eiffelday":"looking up at the iron structure of the eiffel tower, rust, overcast sky, 1920s photo",
+"hotel":"luxurious 1920s paris hotel salon, chandelier, empty chairs around a table, dim warm light",
+"liner":"1920s ocean liner at sea at night, lit windows, moonlight",
+"paper":"old newspaper and a cup of coffee on a 1920s paris cafe table, blurred text, close up",
+"letter":"sealed envelope with red wax seal and a fountain pen on a dark wooden desk, lamp light",
+"money":"briefcase full of old banknotes open on a dark table, single lamp, close up",
+"station":"1920s paris train station at night, steam, empty platform, vintage train",
+"box":"small ornate mahogany wooden box with brass dials and a slot on a table, dark room, close up",
+"chicago":"1920s chicago street at night, vintage cars, rain, neon glow, noir",
+"safe":"old steel safe with door half open in a dark room, close up",
+"rope":"white bed sheets tied as a rope hanging from a high window of a brick building at night",
+"alcatraz":"alcatraz prison island in fog at dusk, lighthouse, dark sea",
+"cell":"empty old prison cell with iron bars, narrow bed, cold light from a window",
+"phone":"smartphone glowing on a dark table, blank screen, close up, unsettling",
+}

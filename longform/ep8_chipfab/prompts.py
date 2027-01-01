@@ -1,0 +1,16 @@
+P={
+"site":"gigantic factory construction site at night, many tower cranes, floodlights, steel frames, korea",
+"steel":"steel beams and scaffolding of a huge building under construction, looking up, morning fog",
+"dawn":"wide road leading to a huge construction site before dawn, bus headlights, fog",
+"gate":"construction site entrance turnstiles at dawn, empty, floodlights",
+"helmet":"white safety helmet and work gloves on a steel beam, close up, morning light",
+"boots":"worn dusty safety boots by a door in a small room, close up",
+"cleanroom":"semiconductor cleanroom corridor with yellow light, machines, empty",
+"room":"small cheap one-room apartment at night, mattress on the floor, window with city light",
+"cash":"envelope and korean style banknotes on a table, lamp light, close up, blurred",
+"night":"construction workers area at night with welding sparks falling from a high steel structure, no people visible",
+"alley":"empty restaurant alley at night with closed shutters, dim lights, korean city",
+"idle":"idle tower cranes over an unfinished concrete building, grey sky, silent",
+"edge":"edge of a high unfinished concrete floor, safety net, city far below, dizzying",
+"class":"empty classroom with rows of chairs and safety helmets on desks, fluorescent light",
+}
