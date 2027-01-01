@@ -12,3 +12,7 @@
 8. 올리기: 저장소 shorts-videos의 claude/shorts-daily 브랜치 daily/날짜/에 mp4를 push → raw.githubusercontent.com 주소를 media로 → Metricool createScheduledPost(blogId 9443249, Asia/Seoul, youtube short, public, madeForKids false, autoPublish true). 몇 분 뒤 시각부터 3분 간격. 설명에 AI 음성/그림 표기, 주식은 기준일과 "투자 권유 아님". 실사처럼 보이는 AI 그림이면 isAiGeneratedContent true.
 9. 올라간 것을 getScheduledPosts로 확인(PUBLISHED인지). 같은 영상을 두 번 올리지 않는다. 한도 오류면 반복하지 말고 파일을 사용자에게 보낸다.
 10. d/LOG.md에 날짜·제목·형식·결과를 적는다.
+
+## 올리는 시각 (2027-01-01에 확인)
+- 오전 9:48에 올린 4편이 "Quota exceeded ... Video Uploads per day"로 실패. Metricool이 쓰는 유튜브 하루 몫이 바닥난 것이고, 유튜브 몫은 태평양 시간 자정(한국 17시, 서머타임 기간 16시)에 초기화된다.
+- 그래서 4편을 17:04부터 3분 간격으로 잡는다(만들기가 늦으면 몇 분 뒤부터). 17:18쯤 send_later로 게시 확인.
