@@ -10,11 +10,11 @@ function T(s,x,y,sz,o={}){g.font=`${o.w||700} ${sz}px ${o.f||'P'}`;g.textAlign=o
 const S=(s,x,y,sz,o={})=>T(s,x,y,sz,{f:'NM',w:800,...o});
 // 배경: a~b 동안 천천히 확대/이동
 function bg(n,a,b,o={}){const im=IM[n];const k=io((t-a)/.9)*(o.hold?1:1-io((t-b+.0)/.9));if(k<=0||!im)return;AI=Math.max(AI,k);const u=(t-a)/(b-a+1),z=(o.z0||1.04)+((o.z1||1.14)-(o.z0||1.04))*u,px=(o.px||0)*(u-.5),py=(o.py||0)*(u-.5);
- const s=Math.max(W/im.width,H/im.height)*z;g.save();g.globalAlpha=k;g.filter=`brightness(${o.br||.62}) saturate(${o.sa??.6}) contrast(1.08)`;g.drawImage(im,W/2-im.width*s/2+px,H/2-im.height*s/2+py,im.width*s,im.height*s);g.restore()}
+ const ih=im.height-14,s=Math.max(W/im.width,H/ih)*z;g.save();g.globalAlpha=k;g.filter=`brightness(${o.br||.62}) saturate(${o.sa??.6}) contrast(1.08)`;g.drawImage(im,0,0,im.width,ih,W/2-im.width*s/2+px,H/2-ih*s/2+py,im.width*s,ih*s);g.restore()}
 function dark(a){g.fillStyle=`rgba(4,7,9,${a})`;g.fillRect(0,0,W,H)}
 function helix(cx,cy,len,amp,al,rot=0){A(al,()=>{g.translate(cx,cy);g.rotate(rot);const n=46;for(let i=0;i<n;i++){const x=(i/(n-1)-.5)*len,p=i*.36+t*1.1,y1=Math.sin(p)*amp,y2=-y1,z=Math.cos(p),fade=Math.sin(Math.PI*i/(n-1));
- g.globalAlpha=al*fade*(.25+.2*(z+1)/2);g.strokeStyle=i%7==3?RED:'#8fb3bd';g.lineWidth=3;g.beginPath();g.moveTo(x,y1);g.lineTo(x,y2);g.stroke();
- for(const[q,zz]of[[y1,z],[y2,-z]]){g.globalAlpha=al*fade*(.45+.5*(zz+1)/2);g.fillStyle=i%7==3?RED:'#cfe4ea';g.beginPath();g.arc(x,q,5+4*(zz+1)/2,0,7);g.fill()}}})}
+ g.globalAlpha=Math.min(1,al*2)*fade*(.25+.25*(z+1)/2);g.strokeStyle=i%7==3?RED:'#8fb3bd';g.lineWidth=3;g.beginPath();g.moveTo(x,y1);g.lineTo(x,y2);g.stroke();
+ for(const[q,zz]of[[y1,z],[y2,-z]]){g.globalAlpha=Math.min(1,al*2)*fade*(.45+.5*(zz+1)/2);g.fillStyle=i%7==3?RED:'#cfe4ea';g.beginPath();g.arc(x,q,5+4*(zz+1)/2,0,7);g.fill()}}})}
 function bands(x,y,w,h,seed,o={}){g.fillStyle='rgba(8,14,17,.88)';g.fillRect(x,y,w,h);g.strokeStyle=o.st||'rgba(190,215,222,.45)';g.lineWidth=2;g.strokeRect(x,y,w,h);for(let i=0;i<15;i++){const yy=y+20+hash(seed*50+i)*(h-44),tk=5+hash(seed*70+i)*9;g.globalAlpha=(.35+.65*hash(seed*90+i));g.fillStyle=o.c||'#cfe4ea';g.fillRect(x+18,yy,w-36,tk)}g.globalAlpha=1}
 // 손으로 그린 듯한 붉은 원
 function ring(x,y,rx,ry,p,lw=9,sd=1){if(p<=0)return;for(let pass=0;pass<3;pass++){g.strokeStyle=RED;g.globalAlpha=pass?.45:.95;g.lineWidth=lw*(pass?.5:1);g.lineCap='round';g.beginPath();const n=90;for(let i=0;i<=n*1.06*cl(p);i++){const a=-2.1+i/n*6.283,r=1+.02*Math.sin(a*2+sd+pass)+(i/n-.5)*.05+(hash(i+pass*99+sd)-.5)*.008;const X=x+Math.cos(a)*rx*r,Y=y+Math.sin(a)*ry*r;i?g.lineTo(X,Y):g.moveTo(X,Y)}g.stroke()}g.globalAlpha=1}
@@ -48,9 +48,9 @@ clock(a,b){bg('clockimg',a,E('clock_2'),{z1:1.2,br:.6});A(on('clock_1',.3)*(1-on
  A(on('clock_2',.6),()=>{dark(1);bg('lawbook',E('clock_3'),E('clock_5'),{br:.34});const x0=260,x1=1660,y=520,X=v=>x0+(x1-x0)*(v-2007)/20;g.fillStyle='rgba(255,255,255,.13)';g.fillRect(x0,y-13,x1-x0,26);
   const p=.5*io((t-E('clock_2')-.6)/2.4)+.5*io((t-E('clock_4_1'))/1.8);g.fillStyle=p>.5?RED:'#d8d2c4';g.fillRect(x0,y-13,(x1-x0)*p,26);
   const m=(v,s,al,c,up)=>A(al,()=>{g.fillStyle=c;g.fillRect(X(v)-3,y-42,6,84);S(v,X(v),y+(up?-95:95),76,{c});T(s,X(v),y+(up?-165:165),36,{w:500,c:'#d5dadb'})});
-  m(2007,'사건 발생',1,IV);m(2017,'원래 만료 시점',on('clock_2_1',.5),on('clock_4_1')>.5?'#7d878b':IV);m(2010,'법 개정',on('clock_3',.5),'#ffcf5c',1);m(2027,'늘어난 만료 시점',on('clock_5',.5),RED);
-  A(on('clock_4',.5),()=>T('과학적 증거가 있는 성범죄  +10년',W/2+220,330,48,{c:'#ffcf5c'}));T('공소시효',W/2,190,52,{c:DIM,ls:6});ring(X(2027),y+95,135,72,ez((t-E('clock_5')-.9)/.6),8,6)})},
-missing(a,b){bg('officetel',a,E('missing_2'),{z0:1.2,z1:1.05,px:60});bg('cctv',E('missing_2'),E('missing_3'),{z1:1.12});bg('hallway',E('missing_3'),E('missing_4'),{z0:1,z1:1.25,br:.75});bg('swab',E('missing_4'),b,{z1:1.16,br:.75});
+  m(2007,'사건 발생',1,IV);m(2017,'10년 기준 만료',on('clock_2_1',.5),on('clock_4_1')>.5?'#7d878b':IV);m(2010,'법 개정',on('clock_3',.5),'#ffcf5c',1);m(2027,'연장된 만료',on('clock_5',.5),RED);
+  A(on('clock_4',.5),()=>T('과학적 증거가 있는 성범죄  +10년',W/2+220,330,48,{c:'#ffcf5c'}));T('공소시효',W/2,190,52,{c:DIM,ls:6});ring(X(2027),y+118,178,100,ez((t-E('clock_5')-.9)/.6),8,6)})},
+missing(a,b){bg('officetel',a,E('missing_2'),{z0:1.2,z1:1.05,px:60});bg('cctv',E('missing_2'),E('missing_3'),{z1:1.12});bg('street2',E('missing_3'),E('missing_4'),{z0:1.05,z1:1.2,br:.6,sa:.15});bg('swab',E('missing_4'),b,{z1:1.16,br:.75});
  A(on('missing_0',.5)*(1-on('missing_1',.4)),()=>{S('2026. 7. 6.',W/2,420,170);A(on('missing_0_1',.5),()=>T('실종 신고 접수',W/2,570,58,{c:'#ffcf5c'}))});
  A(on('missing_1',.5)*(1-on('missing_2',.4)),()=>{line(190,330,190,600,ez((t-E('missing_1'))/.6),RED,8);S('50대 여성 실종',230,400,110,{a:'left'});T('서울 강서구 · 오피스텔 거주',234,535,50,{a:'left',w:500,c:'#d5dadb'})});
  const hud=(x)=>{g.strokeStyle='rgba(255,255,255,.5)';g.lineWidth=4;for(const[X,Y,sx,sy]of[[90,150,1,1],[1830,150,-1,1],[90,830,1,-1],[1830,830,-1,-1]]){g.beginPath();g.moveTo(X+70*sx,Y);g.lineTo(X,Y);g.lineTo(X,Y+70*sy);g.stroke()}T(x,1790,200,36,{a:'right',w:500})};
@@ -69,7 +69,7 @@ match(a,b){bg('door',E('match_1'),E('match_2'),{z1:1.18,br:.7});bg('cuffs',E('ma
  A(on('match_3',.5)*(1-on('match_5',.4)),()=>{dark(1);const q=on('match_3_1',.9);line(520,430,830,430,ez((t-E('match_3'))/.6),RED,7);line(1400,430,1090,430,q,RED,7);man(960,450,.92);S('구로',380,390,110);T('2007. 8. 2.',380,495,42,{w:500,c:DIM});A(on('match_3',.5),()=>{S('부천',1540,390,110);T('2007. 10. 28.',1540,495,42,{w:500,c:DIM})});ring(960,455,215,355,ez((t-E('match_3_1')-.5)/.8),10,3);A(on('match_4',.4),()=>chip('두 사건 모두 인정',960,805,1))});
  A(on('match_5',.5),()=>{dark(1);const x0=260,x1=1660,y=520;g.fillStyle='rgba(255,255,255,.13)';g.fillRect(x0,y-13,x1-x0,26);g.fillStyle=RED;g.fillRect(x0,y-13,(x1-x0)*.945*io((t-E('match_5'))/2),26);S('2007',x0,y+95,76);S('2027',x1,y+95,76,{c:'#7d878b'});A(on('match_5_1',.5),()=>{S('남은 시간, 약 1년',W/2,300,130);ring(x1-38,y,80,62,ez((t-E('match_5_1')-.4)/.6),8,8)})})},
 court(a,b){bg('court',a,b,{z0:1,z1:1.14,br:.6,hold:1});A(on('court_0',.5)*(1-on('court_1',.4)),()=>{A(1-on('court_0_1',.3),()=>S('2026. 12. 18.',W/2,430,150));A(on('court_0_1',.4),()=>{T('공소청 구형',W/2,320,52,{w:500,ls:6});S('징역 12년',W/2,480,220,{c:RED})})});
- A(on('court_1',.5)*(1-on('court_2',.4)),()=>{T('변호인 측',W/2,310,48,{w:500,c:DIM,ls:4});S('“사죄하고 있다”',W/2,420,110);A(on('court_1_1',.5),()=>S('“합의하고 싶다”',W/2,580,110))});
+ A(on('court_1',.5)*(1-on('court_2',.4)),()=>{T('변호인 측',W/2,300,52,{w:700,c:IV,ls:4});S('사죄하며 선처 호소',W/2,430,110);A(on('court_1_1',.5),()=>S('피해자들과 합의 희망',W/2,590,110))});
  A(on('court_2',.5),()=>dark(.6));A(on('court_3',.4)*(1-on('court_4',.4)),()=>{S('“피해자를 위한 것인가,',W/2,380,118);A(on('court_3_1',.4),()=>S('피고인 본인을 위한 것인가.”',W/2,560,118,{c:'#ff6a5c'}));A(on('court_3',.8,.6),()=>T('재판부',W/2,720,44,{w:500,c:DIM,ls:6}))});
  A(on('court_4',.5),()=>{T('선고 연기 요청',W/2,370,56,{w:500});A(on('court_4_1',.3),()=>S('받아들이지 않음',W/2,500,150))})},
 end(a,b){dark(1);helix(W/2,430,2100,200,.5*(1-on('end_3',.6)),-.1);bg('archive',E('end_3'),E('end_4'),{z0:1.15,z1:1.02,br:.7});bg('cityfog',E('end_4'),b+1,{z1:1.1,br:.7});
@@ -82,7 +82,7 @@ const LAB={hook:'',title:'',y2007:'2007 · 사건',q1:'질문 · 왜 못 잡았�
 window.seek=function(x){t=x;AI=0;g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.fillStyle='#04070a';g.fillRect(0,0,W,H);
  TL.scenes.forEach(([n,a,b],i)=>{if(t>=a&&t<b){g.save();SC[n](a,b);g.restore();
   // 비네트
-  let v=g.createRadialGradient(W/2,H*.46,420,W/2,H*.46,1180);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.72)');g.globalCompositeOperation='multiply';g.fillStyle=v;g.fillRect(0,0,W,H);g.globalCompositeOperation='source-over';
+  let v=g.createRadialGradient(W/2,H*.46,420,W/2,H*.46,1180);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,`rgba(0,0,0,${.3+.42*AI})`);g.globalCompositeOperation='multiply';g.fillStyle=v;g.fillRect(0,0,W,H);g.globalCompositeOperation='source-over';
   if(LAB[n]){g.fillStyle=RED;g.fillRect(70,62,8,36);T(LAB[n],94,82,32,{a:'left',w:700,c:'#dfe3e3'})}
   A(AI,()=>T('AI 생성 이미지 · 재연',1850,82,26,{a:'right',w:500,c:'rgba(255,255,255,.55)'}));
   const f=Math.min(io((t-a)/.35),io((b-t)/.3));if(i&&f<1){g.fillStyle=`rgba(0,0,0,${1-f})`;g.fillRect(0,0,W,H)}}});
