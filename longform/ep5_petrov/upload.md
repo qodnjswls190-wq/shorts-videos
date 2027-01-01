@@ -29,7 +29,7 @@
 ※ 배경 이미지와 음성은 AI로 제작했습니다.
 
 참고 자료
-- https://www.npr.org/sections/thetwo-way/2017/09/18/551792129/stanislav-p
+- https://www.npr.org/sections/thetwo-way/2017/09/18/551792129/
 - https://www.aps.org/apsnews/2026/09/1983-averting-potential-nuclear-war
 - https://www.rferl.org/a/soviet-colonel-averted-nuclear-war/25118749.html
 - https://en.wikipedia.org/wiki/1983_Soviet_nuclear_false_alarm_incident
