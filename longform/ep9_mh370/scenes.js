@@ -8,10 +8,10 @@ const IO_={lon:84,lat:-14,s:10.6,cy:440,grid:10};
 const indian=(p,o={})=>{const P=map(o.m||IO_);city(P,KL,'쿠알라룸푸르',{dx:24});A(.9,()=>city(P,[115.86,-31.95],'퍼스',{dx:24}));const[sx,sy]=P(64.5,0);if(o.sat!==0){g.fillStyle=BL;g.fillRect(sx-9,sy-9,18,18);g.fillRect(sx-36,sy-5,22,10);g.fillRect(sx+14,sy-5,22,10);T('통신 위성',sx,sy-46,38,{w:500})}return P};
 const ticket=(s,z,c)=>p=>S(s,W/2,430,z||200,{c:c||IV});
 V=[
-['hook_0',B('plane',.85),p=>S('2014년 3월 8일',W/2,300,130)],['hook_0_1',null,p=>{const P=map(SEA);const u=p<1.5;const e=path(P,route,1,'rgba(255,207,92,.55)',5);if(u||Math.sin(t*18)>0&&p<2.1)plane(e[0],e[1],e[2],1.3,YL);else A(io((p-2)/.4),()=>S('?',e[0],e[1],150,{c:RED}))}],
+['hook_0',B('coast',.7),p=>{fly(p,0);S('2014년 3월 8일',W/2,300,130)}],['hook_0_1',null,p=>{const P=map(SEA);const u=p<1.5;const e=path(P,route,1,'rgba(255,207,92,.55)',5);if(u||Math.sin(t*18)>0&&p<2.1)plane(e[0],e[1],e[2],1.3,YL);else A(io((p-2)/.4),()=>S('?',e[0],e[1],150,{c:RED}))}],
 ['hook_1',B('cabin',.6),p=>A(io((p-.6)/.5),()=>S('239명',W/2,430,270,{c:YL}))],
 ['hook_2',B('tower',.6),p=>S('구조 신호 없음',W/2,430,170)],
-['hook_3',B('plane',.6),null],['hook_4',B('ocean',.6),p=>S('7시간 가까이',W/2,420,190,{c:RED})],
+['hook_3',B('coast',.35),p=>fly(p+3,1)],['hook_4',B('ocean',.6),p=>S('7시간 가까이',W/2,420,190,{c:RED})],
 ttl('ocean','239명','사라진 비행기','MH370',{br:.55}),
 ['takeoff_0',null,p=>{const P=map({lon:109,lat:21,s:20.5,cy:480,grid:5});city(P,KL,'쿠알라룸푸르');city(P,BJ,'베이징');path(P,[KL,IG,[108,16],[112,28],BJ],(p-.5)/3.2,YL,6,[16,14])}],
 ['takeoff_1',B('runway',.8),p=>S('0시 41분',W/2,400,190)],['takeoff_2',B('cockpit',.6),p=>S('1시 19분',W/2,400,190)],
@@ -25,7 +25,7 @@ ttl('ocean','239명','사라진 비행기','MH370',{br:.55}),
 ['turn_2',null,p=>{const P=map(SEA);path(P,route,1,'rgba(255,207,92,.45)',5);path(P,back.slice(0,4),1,RED,7);const e=path(P,back.slice(3),(p-.3)/2.6,RED,7);plane(e[0],e[1],e[2],1.3);city(P,PEN,'페낭',{dy:46});city(P,KL,'쿠알라룸푸르')}],
 ['turn_3',B('cockpit',.55),p=>A(io((p-1.3)/.5),()=>S('사람이 직접 조종',W/2,420,160))],
 ['turn_4',null,p=>{const P=map(SEA);path(P,route,1,'rgba(255,207,92,.45)',5);const e=path(P,back,1,RED,7);const off=t>E('turn_4_1');off||plane(e[0],e[1],e[2],1.3);S('2시 22분',1480,690,130);off&&pin(e[0],e[1],'사라짐',{dy:-54,a:'center',dx:0,z:50})}],
-['ping_0',B('ocean',.45),null],['ping_1',B('satellite',.9),null],
+['ping_0',B('ocean',.45),null],['ping_1',null,orb(1,p=>A(io((p-.6)/.5),()=>S('인공위성',W/2,330,170)),960)],
 ['ping_2',null,onDark(p=>{const a=t>E('ping_2_1')-.1;g.fillStyle='#b9c6ca';g.fillRect(W/2-34,200,68,52);g.fillStyle='#3e6f86';g.fillRect(W/2-150,206,104,40);g.fillRect(W/2+46,206,104,40);plane(W/2,720,-.2,2.2);const u=(t*.9)%1,y=a?670-400*u:270+400*u;g.strokeStyle=a?GN:BL;g.lineWidth=7;g.beginPath();g.arc(W/2,y,60,a?3.5:.4,a?5.9:2.74);g.stroke();T('“거기 있나요?”',W/2+330,330,58,{c:BL});A(a?io((t-E('ping_2_1')+.1)/.4):0,()=>T('“네.”',W/2+260,640,64,{c:GN}))})],
 ['ping_3',null,onDark(p=>{line(260,470,1660,470,1,DIM,4);for(let i=0;i<7;i++){const k=ez((p-.1-i*.3)/.35),x=300+i*220;A(k,()=>{g.fillStyle=i==6?RED:GN;g.shadowColor=g.fillStyle;g.shadowBlur=26;g.beginPath();g.arc(x,470,24,0,7);g.fill();g.shadowBlur=0;S(String(i+1),x,360,90,{c:i==6?RED:IV})})}T('위성에 남은 신호',W/2,640,54,{w:500})})],
 ['ping_4',null,onDark(p=>{T('마지막 신호',W/2,270,58,{w:500});A(io((t-E('ping_4_1'))/.3),()=>S('오전 8시 19분',W/2,450,210,{c:RED}))})],
@@ -53,6 +53,14 @@ ttl('ocean','239명','사라진 비행기','MH370',{br:.55}),
 ['end_2',B('horizon',.8),p=>S('239명',W/2,410,230)],
 outro('horizon','이번에는','찾을 수 있을까요?','자료: 말레이시아 조사 보고서(2018) · 호주 교통안전국(ATSB) · NPR · NBC · PBS 등','지도의 경로와 곡선은 이해를 돕기 위한 근사치입니다 · 배경 이미지와 음성은 AI로 제작했습니다',{br:.4}),
 ];
+// 위에서 내려다본 여객기(그림). a: 기수 방향(0=오른쪽)
+function jet(x,y,a,s,al=1){g.save();g.globalAlpha*=al;g.translate(x,y);g.rotate(a);g.scale(s,s);g.shadowColor='rgba(0,0,0,.75)';g.shadowBlur=30*s;
+ const wing=(k,c)=>{g.fillStyle=c;g.beginPath();g.moveTo(38,8*k);g.lineTo(2,40*k);g.lineTo(-52,128*k);g.quadraticCurveTo(-62,136*k,-66,128*k);g.lineTo(-34,44*k);g.lineTo(-30,8*k);g.fill();g.beginPath();g.moveTo(-108,5*k);g.lineTo(-140,48*k);g.quadraticCurveTo(-147,53*k,-150,47*k);g.lineTo(-137,5*k);g.fill()};
+ const eng=k=>{const q=g.createLinearGradient(0,38*k,0,54*k);q.addColorStop(0,'#dfe3e1');q.addColorStop(1,'#6f7a7d');g.fillStyle=q;g.beginPath();g.roundRect(-4,38*k-(k<0?16:0)+(k<0?0:0),40,16,7);g.fill()};
+ wing(-1,'#c9cfce');wing(1,'#8e999b');g.shadowBlur=0;eng(-1);eng(1);
+ const f=g.createLinearGradient(0,-14,0,14);f.addColorStop(0,'#aab3b4');f.addColorStop(.35,'#f6f5ef');f.addColorStop(1,'#7c878a');g.fillStyle=f;g.beginPath();g.moveTo(138,0);g.quadraticCurveTo(128,-12,100,-13);g.lineTo(-95,-12);g.quadraticCurveTo(-140,-7,-158,0);g.quadraticCurveTo(-140,7,-95,12);g.lineTo(100,13);g.quadraticCurveTo(128,12,138,0);g.fill();
+ g.fillStyle='#27343a';g.beginPath();g.moveTo(126,-6);g.quadraticCurveTo(131,0,126,6);g.lineTo(119,7);g.quadraticCurveTo(122,0,119,-7);g.fill();g.fillStyle='#5f6b6f';g.beginPath();g.moveTo(-98,0);g.lineTo(-150,-3.5);g.lineTo(-156,0);g.lineTo(-150,3.5);g.fill();g.restore()}
+function fly(p,m){jet(430+90*p,800-34*p,-.36,1.15,m?.55:1);const b=Math.sin(t*6)>.6;if(b){g.fillStyle='rgba(255,90,70,.9)';g.shadowColor=RED;g.shadowBlur=40;g.beginPath();g.arc(430+90*p,800-34*p,7,0,7);g.fill();g.shadowBlur=0}}
 LAB={takeoff:'0시 41분',vanish:'1시 21분',turn:'되돌아간 비행기',ping:'위성의 기록',arc:'7번째 곡선',search:'수색',debris:'첫 흔적',report:'보고서',now:'2026년 12월',end:'남은 사람들'};
 HUD=()=>{const a=E('takeoff_1'),z=E('arc_0');if(t<a||t>z)return;const m=stepV([['takeoff_1',41],['takeoff_2',79],['vanish_0',81],['turn_1',100],['turn_4',142],['ping_1',200],['ping_3',499]]);chipR('현지 시각',Math.floor(m/60)+':'+String(Math.floor(m%60)).padStart(2,'0'),YL,io((t-a)/.5)*(1-io((t-z+.4)/.4)))};
-var THUMB=['ocean','plane'];window.thumb=thumbT('plane',[['239명이 탄 비행기',210,155],['사라졌다',490,280,RED],['7시간을 더 날았다',840,160]],{br:1.1,sa:.8});
+var THUMB=['ocean'];{const f=thumbT('ocean',[['239명이 탄 비행기',210,155],['사라졌다',490,280,RED],['7시간을 더 날았다',840,160]],{br:.9,sa:.8});window.thumb=()=>{f();jet(1600,420,-.5,1.75)}}

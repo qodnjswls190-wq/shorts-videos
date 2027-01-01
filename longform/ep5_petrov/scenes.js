@@ -9,11 +9,6 @@ const sunDia=(p,k)=>{dark(1);const q=g.createRadialGradient(240,560,10,240,560,6
  const gl=.6+.4*Math.sin(t*5);A(io((p-.6)/.4),()=>{line(300,565,950,625,ez((p-.6)/1),YL,9)});
  if(k>1)A(io(p/.4),()=>{line(1040,600,1560,300,ez((p-.2)/1),YL,9);g.fillStyle=`rgba(255,230,150,${.5*gl})`;g.beginPath();g.arc(1015,610,90,0,7);g.fill()});
  g.save();g.translate(1600,275);g.rotate(.5);g.fillStyle='#b9c6ca';g.fillRect(-34,-26,68,52);g.fillStyle='#3e6f86';g.fillRect(-150,-20,104,40);g.fillRect(46,-20,104,40);g.restore();T('감시 위성',1600,175,44)};
-// 지구 위를 도는 위성(그림)
-const orb=(a,f,x0=1000)=>p=>{dark(1);g.save();g.globalAlpha*=a;for(let i=0;i<150;i++){g.fillStyle=`rgba(230,240,245,${.25+.6*hash(i+.3)})`;g.beginPath();g.arc(hash(i)*W,hash(i+900)*780,1+1.6*hash(i+50),0,7);g.fill()}
- const R0=2300,cy=780+R0,q=g.createRadialGradient(W/2,cy,R0-130,W/2,cy,R0+90);q.addColorStop(0,'#071a22');q.addColorStop(.55,'#1d4a5a');q.addColorStop(.6,'rgba(143,211,230,.6)');q.addColorStop(1,'rgba(143,211,230,0)');g.fillStyle=q;g.beginPath();g.arc(W/2,cy,R0+90,0,7);g.fill();
- const x=x0+24*p,y=610-.00006*(x-960)**2*-1;g.fillStyle='rgba(232,57,43,.10)';g.beginPath();g.moveTo(x,y+20);g.lineTo(x-170,880);g.lineTo(x+170,880);g.fill();
- g.translate(x,y);g.rotate(-.18);g.fillStyle='#c6d2d6';g.fillRect(-38,-34,76,68);g.fillStyle='#8a9a9f';g.beginPath();g.arc(0,52,22,Math.PI,0);g.fill();for(const s of[-1,1])for(let i=0;i<3;i++){g.fillStyle='#3e6f86';g.fillRect(s>0?52+i*56:-104-i*56,-26,52,52);g.strokeStyle='#8fd3e6';g.lineWidth=2;g.strokeRect(s>0?52+i*56:-104-i*56,-26,52,52)}g.restore();f&&f(p)};
 V=[
 ['hook_0',B('bunker',.85),p=>{S('1983. 9. 26.',W/2,360,160);A(io((p-1.8)/.5),()=>T('소련 지하 벙커',W/2,510,60,{w:500}))}],
 ['hook_1',null,(p)=>p<1.15?dark(1):alarm(p,'발사')],
