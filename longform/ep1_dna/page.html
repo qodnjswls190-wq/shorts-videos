@@ -1,0 +1,94 @@
+<!doctype html><meta charset=utf8><style>
+@font-face{font-family:NM;src:url(NM.ttf)}@font-face{font-family:P;font-weight:500;src:url(Pretendard-Medium.otf)}@font-face{font-family:P;font-weight:700;src:url(Pretendard-Bold.otf)}@font-face{font-family:P;font-weight:900;src:url(Pretendard-Black.otf)}
+body{margin:0;background:#000}canvas{display:block}</style><canvas id=c width=1920 height=1080></canvas><script>
+const c=document.getElementById('c'),g=c.getContext('2d'),W=1920,H=1080,RED='#e8392b',IV='#f2ede2',DIM='#a9b0b3';
+const cl=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),ez=x=>1-Math.pow(1-cl(x),3),io=x=>{x=cl(x);return x*x*(3-2*x)},hash=n=>{let s=Math.sin(n*127.1+3.3)*43758.5453;return s-Math.floor(s)};
+let AI=0,TL,IM={},NOISE=[],t=0;
+const E=k=>TL.ev[k], on=(k,d=.5,o=0)=>io((t-E(k)-o)/d);
+function A(a,f){if(a<=.002)return;g.save();g.globalAlpha*=cl(a);f();g.restore()}
+function T(s,x,y,sz,o={}){g.font=`${o.w||700} ${sz}px ${o.f||'P'}`;g.textAlign=o.a||'center';g.textBaseline='middle';g.fillStyle=o.c||IV;g.letterSpacing=(o.ls||0)+'px';if(o.sh!==0){g.shadowColor='rgba(0,0,0,.85)';g.shadowBlur=o.sh||22}g.fillText(s,x,y);g.shadowBlur=0;const w=g.measureText(s).width;g.letterSpacing='0px';return w}
+const S=(s,x,y,sz,o={})=>T(s,x,y,sz,{f:'NM',w:800,...o});
+// 배경: a~b 동안 천천히 확대/이동
+function bg(n,a,b,o={}){const im=IM[n];const k=io((t-a)/.9)*(o.hold?1:1-io((t-b+.0)/.9));if(k<=0||!im)return;AI=Math.max(AI,k);const u=(t-a)/(b-a+1),z=(o.z0||1.04)+((o.z1||1.14)-(o.z0||1.04))*u,px=(o.px||0)*(u-.5),py=(o.py||0)*(u-.5);
+ const s=Math.max(W/im.width,H/im.height)*z;g.save();g.globalAlpha=k;g.filter=`brightness(${o.br||.62}) saturate(${o.sa??.6}) contrast(1.08)`;g.drawImage(im,W/2-im.width*s/2+px,H/2-im.height*s/2+py,im.width*s,im.height*s);g.restore()}
+function dark(a){g.fillStyle=`rgba(4,7,9,${a})`;g.fillRect(0,0,W,H)}
+function helix(cx,cy,len,amp,al,rot=0){A(al,()=>{g.translate(cx,cy);g.rotate(rot);const n=46;for(let i=0;i<n;i++){const x=(i/(n-1)-.5)*len,p=i*.36+t*1.1,y1=Math.sin(p)*amp,y2=-y1,z=Math.cos(p),fade=Math.sin(Math.PI*i/(n-1));
+ g.globalAlpha=al*fade*(.25+.2*(z+1)/2);g.strokeStyle=i%7==3?RED:'#8fb3bd';g.lineWidth=3;g.beginPath();g.moveTo(x,y1);g.lineTo(x,y2);g.stroke();
+ for(const[q,zz]of[[y1,z],[y2,-z]]){g.globalAlpha=al*fade*(.45+.5*(zz+1)/2);g.fillStyle=i%7==3?RED:'#cfe4ea';g.beginPath();g.arc(x,q,5+4*(zz+1)/2,0,7);g.fill()}}})}
+function bands(x,y,w,h,seed,o={}){g.fillStyle='rgba(8,14,17,.88)';g.fillRect(x,y,w,h);g.strokeStyle=o.st||'rgba(190,215,222,.45)';g.lineWidth=2;g.strokeRect(x,y,w,h);for(let i=0;i<15;i++){const yy=y+20+hash(seed*50+i)*(h-44),tk=5+hash(seed*70+i)*9;g.globalAlpha=(.35+.65*hash(seed*90+i));g.fillStyle=o.c||'#cfe4ea';g.fillRect(x+18,yy,w-36,tk)}g.globalAlpha=1}
+// 손으로 그린 듯한 붉은 원
+function ring(x,y,rx,ry,p,lw=9,sd=1){if(p<=0)return;for(let pass=0;pass<3;pass++){g.strokeStyle=RED;g.globalAlpha=pass?.45:.95;g.lineWidth=lw*(pass?.5:1);g.lineCap='round';g.beginPath();const n=90;for(let i=0;i<=n*1.06*cl(p);i++){const a=-2.1+i/n*6.283,r=1+.02*Math.sin(a*2+sd+pass)+(i/n-.5)*.05+(hash(i+pass*99+sd)-.5)*.008;const X=x+Math.cos(a)*rx*r,Y=y+Math.sin(a)*ry*r;i?g.lineTo(X,Y):g.moveTo(X,Y)}g.stroke()}g.globalAlpha=1}
+function man(x,y,s,al=1){const im=IM.cutout;if(im)A(al,()=>{const h=690*s,w=h*im.width/im.height;g.shadowColor='rgba(0,0,0,.7)';g.shadowBlur=30;g.drawImage(im,x-w/2,y-h/2,w,h)})}
+function stamp(s,x,y,p,sz=150){if(p<=0)return;A(cl(p*3),()=>{g.translate(x,y);g.rotate(-.12);const k=1+1.2*Math.pow(1-cl(p),4);g.scale(k,k);g.font=`900 ${sz}px P`;const w=g.measureText(s).width+80;g.strokeStyle=RED;g.lineWidth=11;g.strokeRect(-w/2,-sz*.72,w,sz*1.44);T(s,0,6,sz,{w:900,c:RED,sh:0})})}
+function chip(s,x,y,al,col=RED){A(al,()=>{g.font='700 34px P';const w=g.measureText(s).width+48;g.fillStyle=col;g.fillRect(x-w/2,y-31,w,62);T(s,x,y+2,34,{sh:0,c:'#fff'})})}
+function line(x1,y1,x2,y2,p,c=IV,w=4){if(p<=0)return;g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.moveTo(x1,y1);g.lineTo(x1+(x2-x1)*p,y1+(y2-y1)*p);g.stroke()}
+function building(al,scan,hit,ringP){A(al,()=>{const C=14,Rr=7,w=78,h=78,gx=22,gy=20,x0=W/2-(C*(w+gx)-gx)/2,y0=130;g.fillStyle='rgba(9,14,18,.9)';g.fillRect(x0-40,y0-40,C*(w+gx)-gx+80,Rr*(h+gy)-gy+80);
+ for(let r=0;r<Rr;r++)for(let k=0;k<C;k++){const i=r*C+k,x=x0+k*(w+gx),y=y0+r*(h+gy),d=scan*(C*Rr)-i,done=d>0,now=d>0&&d<5,is=r==3&&k==9;g.fillStyle=now?'#e9f6fa':done?'#39616c':'#172329';if(is&&hit>0)g.fillStyle=RED;if(!is&&hit>0)g.globalAlpha=al*(1-.55*hit);g.fillRect(x,y,w,h);g.globalAlpha=al;g.strokeStyle='rgba(0,0,0,.5)';g.lineWidth=3;g.beginPath();g.moveTo(x+w/2,y);g.lineTo(x+w/2,y+h);g.stroke();if(is&&hit>0){g.shadowColor=RED;g.shadowBlur=50*hit;g.fillRect(x,y,w,h);g.shadowBlur=0}}
+ const x=x0+9*(w+gx)+w/2,y=y0+3*(h+gy)+h/2;ring(x,y,92,88,ringP,10,4)})}
+const SC={
+hook(a,b){bg('officetel',a-1,E('hook_2')+.3,{z1:1.2});
+ A(on('hook_0',.6)*(1-on('hook_1',.5)),()=>{S('2026년 7월',W/2,440,150);T('서울 강서구',W/2,570,46,{w:500,c:DIM,ls:8})});
+ A(on('hook_1',.6)*(1-on('hook_2',.5)),()=>{dark(.35);S('모든 호실',W/2,450,130);line(W/2-250,545,W/2+250,545,ez((t-E('hook_1')-.5)/.8),RED,7)});
+ const hx=E('hook_1_1');A(on('hook_1_1',.6)*(1-on('hook_3',.25)),()=>{dark(1);building(1,(t-hx)/2.7,on('hook_2',.4),ez((t-E('hook_2_1'))/.7))});
+ A(on('hook_3',.3,.25)*(1-on('hook_4',.6)),()=>{dark(.95);A(1-on('hook_3_1',.4),()=>{S('실종 사건',W/2,440,140,{c:'#7d878b'});line(W/2-300,440,W/2+300,440,ez((t-E('hook_3')-.7)/.4),RED,12)});A(on('hook_3_1',.35),()=>{const k=1+.03*(t-E('hook_3_1'));g.translate(W/2,430);g.scale(k,k);S('19년 전',0,-20,230,{c:RED});T('2007년 미제 사건',0,140,56,{ls:6})})});
+ bg('cityfog',E('hook_4'),b+1,{z0:1.12,z1:1.02,br:.7})},
+title(a,b){dark(1);bg('hallway',a,b,{z0:1,z1:1.12,br:.42,hold:1});man(1420,520,1.12,io((t-a)/.5));ring(1420,530,255,415,ez((t-a-1)/.9),13,2);
+ A(io((t-a)/.25),()=>{T('미제사건 5분 정리',190,300,38,{a:'left',c:DIM,ls:3});S('이름 없는',180,430,150,{a:'left'});S('DNA',180,610,210,{a:'left',c:RED});});A(io((t-a-1.4)/.6),()=>T('19년 미제는 어떻게 풀렸나',190,770,50,{a:'left',w:500}))},
+y2007(a,b){bg('alley2007',a,E('y2007_3'),{px:-60});bg('street2',E('y2007_3'),E('y2007_5'),{px:60});bg('lab',E('y2007_5'),E('y2007_7'),{z1:1.18});bg('archive',E('y2007_7'),b,{z0:1,z1:1.1});
+ A(io((t-a)/.5)*(1-on('y2007_1',.4)),()=>{const y=Math.round(2026-19*io((t-a-.2)/1.9));S(y,W/2,450,280)});
+ const d=(k,e,s,p)=>A(on(k,.5)*(1-on(e,.4)),()=>{line(190,330,190,600,ez((t-E(k))/.6),RED,8);S(s,230,400,120,{a:'left'});T(p,234,535,56,{a:'left',w:500,c:'#d5dadb'})});
+ d('y2007_1','y2007_3','2007. 8. 2.','서울 구로구');d('y2007_3','y2007_5','2007. 10. 28.','경기 부천시');
+ A(on('y2007_5',.5)*(1-on('y2007_7',.4)),()=>{dark(.35);const k=on('y2007_6',.6);bands(W/2-130-300*k,200,260,520,7);T('용의자 DNA',W/2-300*k,770,40,{c:DIM});A(k,()=>{man(W/2+330,455,.85);S('?',W/2+330,430,190,{c:RED,sh:0})})});
+ stamp('미제',W/2,440,(t-E('y2007_7')-1)/.35,190)},
+q1(a,b){dark(1);helix(W/2,450,2100,190,.28,-.12);A(on('q1_0',.5)*(1-on('q1_1',.4)),()=>{S('DNA가 있는데,',W/2,370,110);S('왜 못 잡았을까?',W/2,530,150,{c:RED})});
+ A(on('q1_1',.5)*(1-on('q1_3',.5)),()=>{dark(.45);bands(430,190,280,520,7);T('현장의 DNA',570,765,42);const k=on('q1_2',.5),i=Math.floor((t-a)*3.2);A(.35+.65*k,()=>{bands(1210,190,280,520,20+i%30,{c:'#6d8087'});T('비교할 DNA',1350,765,42)});A(on('q1_1_1',.4),()=>{T('이름',960,360,52,{c:DIM});S('?',960,480,170,{c:RED})})});
+ A(on('q1_3',.5),()=>{dark(.5);const x=620,y=470;g.lineWidth=34;g.strokeStyle='#b9c4c7';g.beginPath();g.arc(x,y-95,82,Math.PI,0);g.lineTo(x+82,y);g.moveTo(x-82,y-95);g.lineTo(x-82,y);g.stroke();g.fillStyle='#cfd8da';g.beginPath();g.roundRect(x-140,y-20,280,230,24);g.fill();g.fillStyle='#0a0d0f';g.beginPath();g.arc(x,y+75,30,0,7);g.fill();g.fillRect(x-12,y+85,24,70);T('현장의 DNA',x,770,42);
+  A(on('q1_3_1',.5),()=>{g.setLineDash([16,14]);g.strokeStyle=RED;g.lineWidth=7;const X=1230,Y=490;g.beginPath();g.arc(X,Y,78,0,7);g.moveTo(X+78,Y);g.lineTo(X+330,Y);g.lineTo(X+330,Y+62);g.moveTo(X+255,Y);g.lineTo(X+255,Y+48);g.stroke();g.setLineDash([]);T('맞는 열쇠 없음',X+120,770,42,{c:RED})})})},
+clock(a,b){bg('clockimg',a,E('clock_2'),{z1:1.2,br:.6});A(on('clock_1',.3)*(1-on('clock_2',.4)),()=>{dark(.3);S('공소시효',W/2,450,210,{c:RED})});
+ A(on('clock_2',.6),()=>{dark(1);bg('lawbook',E('clock_3'),E('clock_5'),{br:.34});const x0=260,x1=1660,y=520,X=v=>x0+(x1-x0)*(v-2007)/20;g.fillStyle='rgba(255,255,255,.13)';g.fillRect(x0,y-13,x1-x0,26);
+  const p=.5*io((t-E('clock_2')-.6)/2.4)+.5*io((t-E('clock_4_1'))/1.8);g.fillStyle=p>.5?RED:'#d8d2c4';g.fillRect(x0,y-13,(x1-x0)*p,26);
+  const m=(v,s,al,c,up)=>A(al,()=>{g.fillStyle=c;g.fillRect(X(v)-3,y-42,6,84);S(v,X(v),y+(up?-95:95),76,{c});T(s,X(v),y+(up?-165:165),36,{w:500,c:'#d5dadb'})});
+  m(2007,'사건 발생',1,IV);m(2017,'원래 만료 시점',on('clock_2_1',.5),on('clock_4_1')>.5?'#7d878b':IV);m(2010,'법 개정',on('clock_3',.5),'#ffcf5c',1);m(2027,'늘어난 만료 시점',on('clock_5',.5),RED);
+  A(on('clock_4',.5),()=>T('과학적 증거가 있는 성범죄  +10년',W/2+220,330,48,{c:'#ffcf5c'}));T('공소시효',W/2,190,52,{c:DIM,ls:6});ring(X(2027),y+95,135,72,ez((t-E('clock_5')-.9)/.6),8,6)})},
+missing(a,b){bg('officetel',a,E('missing_2'),{z0:1.2,z1:1.05,px:60});bg('cctv',E('missing_2'),E('missing_3'),{z1:1.12});bg('hallway',E('missing_3'),E('missing_4'),{z0:1,z1:1.25,br:.75});bg('swab',E('missing_4'),b,{z1:1.16,br:.75});
+ A(on('missing_0',.5)*(1-on('missing_1',.4)),()=>{S('2026. 7. 6.',W/2,420,170);A(on('missing_0_1',.5),()=>T('실종 신고 접수',W/2,570,58,{c:'#ffcf5c'}))});
+ A(on('missing_1',.5)*(1-on('missing_2',.4)),()=>{line(190,330,190,600,ez((t-E('missing_1'))/.6),RED,8);S('50대 여성 실종',230,400,110,{a:'left'});T('서울 강서구 · 오피스텔 거주',234,535,50,{a:'left',w:500,c:'#d5dadb'})});
+ const hud=(x)=>{g.strokeStyle='rgba(255,255,255,.5)';g.lineWidth=4;for(const[X,Y,sx,sy]of[[90,150,1,1],[1830,150,-1,1],[90,830,1,-1],[1830,830,-1,-1]]){g.beginPath();g.moveTo(X+70*sx,Y);g.lineTo(X,Y);g.lineTo(X,Y+70*sy);g.stroke()}T(x,1790,200,36,{a:'right',w:500})};
+ A(on('missing_2',.4)*(1-on('missing_3',.3)),()=>{const k=on('missing_2',.3,1.1);hud('건물 CCTV');A(k,()=>{for(let i=0;i<260;i++){g.fillStyle=`rgba(200,215,220,${.25*hash(i+Math.floor(t*15)*31)})`;g.fillRect(0,hash(i*3+Math.floor(t*15))*H,W,3)}S('고장',W/2,450,190,{c:RED})})});
+ A(on('missing_3',.4)*(1-on('missing_4',.3)),()=>{hud('주변 CCTV (재현 이미지)');A(on('missing_3_1',.5),()=>{S('들어간 모습까지만',W/2,420,120);T('그 이후는 확인되지 않음',W/2,550,48,{w:500,c:'#d5dadb'})})});
+ A(on('missing_4_1',.5),()=>{S('모든 호실 DNA 채취',W/2,430,140);line(W/2-540,530,W/2+540,530,ez((t-E('missing_4_1')-.3)/.8),RED,7)})},
+tower(a,b){bg('parking',a,E('tower_2'),{z0:1,z1:1.2,br:.7});A(on('tower_0',.5)*(1-on('tower_1',.4)),()=>{S('2026. 7. 16.',W/2,400,150);T('실종 신고 열흘 만',W/2,530,50,{w:500,c:'#d5dadb'})});
+ A(on('tower_1',.5)*(1-on('tower_2',.4)),()=>{T('당시 경찰 추정',W/2,370,46,{w:500,c:DIM,ls:4});S('추락',W/2,490,170)});
+ A(on('tower_2',.6),()=>{dark(1);const k=on('tower_3',.7)*50;const box=(x,y1,s,c)=>{g.fillStyle='rgba(20,30,35,.95)';g.fillRect(x,250,620,400);g.fillStyle=c;g.fillRect(x,250,620,9);S(y1,x+310,390,110);T(s,x+310,525,46,{w:500,c:'#d5dadb'})};box(270-k,'2026','오피스텔 실종·사망','#6f97a3');box(1030+k,'2007','구로·부천 성범죄',RED);
+  const q=ez((t-E('tower_2_1'))/.8);g.setLineDash([18,16]);line(960,210,960,690,q,IV,6);g.setLineDash([]);A(q,()=>T('확인한 보도상, 연결된 내용 없음',W/2,770,46,{c:'#ffcf5c'}))})},
+match(a,b){bg('door',E('match_1'),E('match_2'),{z1:1.18,br:.7});bg('cuffs',E('match_2'),E('match_3'),{z1:1.15,br:.75});
+ A((1-on('match_1',.4)),()=>{dark(1);helix(W/2,450,2100,230,.13,.1);const k=io((t-E('match_0')-.3)/2.6),hit=on('match_0_1',.25,.9),dx=430-250*k;bands(960-dx-150,170,300,500,7,hit>.5?{st:RED,c:'#ff8d80'}:{});bands(960+dx-150,170,300,500,7,hit>.5?{st:RED,c:'#ff8d80'}:{});T('2007 구로 사건',960-dx-(40*k),725,42);T('2026 오피스텔',960+dx+(40*k),725,42);
+  const y=170+((t*.45)%1)*500;A(1-hit,()=>{g.fillStyle='rgba(140,235,255,.75)';g.shadowColor='#8cf';g.shadowBlur=24;g.fillRect(960-dx-165,y,2*dx+330,4);g.shadowBlur=0});stamp('일치',960,420,(t-E('match_0_1')-.9)/.35,150)});
+ A(on('match_1_1',.5)*(1-on('match_2',.4)),()=>{S('50대 남성',W/2,430,170)});
+ A(on('match_2',.5)*(1-on('match_3',.4)),()=>{S('10월 15일',W/2,390,140);S('체포',W/2,560,190,{c:RED})});
+ A(on('match_3',.5)*(1-on('match_5',.4)),()=>{dark(1);const q=on('match_3_1',.9);line(520,430,830,430,ez((t-E('match_3'))/.6),RED,7);line(1400,430,1090,430,q,RED,7);man(960,450,.92);S('구로',380,390,110);T('2007. 8. 2.',380,495,42,{w:500,c:DIM});A(on('match_3',.5),()=>{S('부천',1540,390,110);T('2007. 10. 28.',1540,495,42,{w:500,c:DIM})});ring(960,455,215,355,ez((t-E('match_3_1')-.5)/.8),10,3);A(on('match_4',.4),()=>chip('두 사건 모두 인정',960,805,1))});
+ A(on('match_5',.5),()=>{dark(1);const x0=260,x1=1660,y=520;g.fillStyle='rgba(255,255,255,.13)';g.fillRect(x0,y-13,x1-x0,26);g.fillStyle=RED;g.fillRect(x0,y-13,(x1-x0)*.945*io((t-E('match_5'))/2),26);S('2007',x0,y+95,76);S('2027',x1,y+95,76,{c:'#7d878b'});A(on('match_5_1',.5),()=>{S('남은 시간, 약 1년',W/2,300,130);ring(x1-38,y,80,62,ez((t-E('match_5_1')-.4)/.6),8,8)})})},
+court(a,b){bg('court',a,b,{z0:1,z1:1.14,br:.6,hold:1});A(on('court_0',.5)*(1-on('court_1',.4)),()=>{A(1-on('court_0_1',.3),()=>S('2026. 12. 18.',W/2,430,150));A(on('court_0_1',.4),()=>{T('공소청 구형',W/2,320,52,{w:500,ls:6});S('징역 12년',W/2,480,220,{c:RED})})});
+ A(on('court_1',.5)*(1-on('court_2',.4)),()=>{T('변호인 측',W/2,310,48,{w:500,c:DIM,ls:4});S('“사죄하고 있다”',W/2,420,110);A(on('court_1_1',.5),()=>S('“합의하고 싶다”',W/2,580,110))});
+ A(on('court_2',.5),()=>dark(.6));A(on('court_3',.4)*(1-on('court_4',.4)),()=>{S('“피해자를 위한 것인가,',W/2,380,118);A(on('court_3_1',.4),()=>S('피고인 본인을 위한 것인가.”',W/2,560,118,{c:'#ff6a5c'}));A(on('court_3',.8,.6),()=>T('재판부',W/2,720,44,{w:500,c:DIM,ls:6}))});
+ A(on('court_4',.5),()=>{T('선고 연기 요청',W/2,370,56,{w:500});A(on('court_4_1',.3),()=>S('받아들이지 않음',W/2,500,150))})},
+end(a,b){dark(1);helix(W/2,430,2100,200,.5*(1-on('end_3',.6)),-.1);bg('archive',E('end_3'),E('end_4'),{z0:1.15,z1:1.02,br:.7});bg('cityfog',E('end_4'),b+1,{z1:1.1,br:.7});
+ A(on('end_0',.5)*(1-on('end_2',.4)),()=>{dark(.45);S('만약, 법이 바뀌지 않았다면',W/2,370,100);A(on('end_1',.5),()=>S('만약, 채취하지 않았다면',W/2,540,100))});
+ A(on('end_2_1',.5)*(1-on('end_3',.4)),()=>{dark(.45);S('이름 없는 DNA',W/2,430,170)});
+ A(on('end_3_1',.5)*(1-on('end_4',.4)),()=>{S('19년 동안 남아 있던',W/2,370,100);S('증거',W/2,540,210,{c:RED})});
+ A(on('end_4',.5),()=>{T('1심 선고 예정',W/2,320,52,{w:500,ls:6});S('2027. 1. 15.',W/2,460,190)})},
+outro(a,b){dark(1);bg('cityfog',a-1,b+2,{z0:1.1,z1:1.14,br:.42});A(io((t-a-.3)/.6),()=>{S('공소시효,',W/2,350,120);S('이런 사건에도 필요할까?',W/2,520,120,{c:RED})});const e=E('outro_1')+2.6;A(io((t-e)/.5),()=>{T('자료: 파이낸셜뉴스 · 한국경제 · 아시아투데이 · 서울경제 · 머니투데이 등 2026년 7~12월 보도',W/2,800,32,{w:500,c:'#d5dadb'});T('2027년 1월 1일까지 나온 보도 기준 · 배경 이미지와 음성은 AI로 제작했습니다',W/2,855,32,{w:500,c:'#d5dadb'})})}};
+const LAB={hook:'',title:'',y2007:'2007 · 사건',q1:'질문 · 왜 못 잡았나',clock:'공소시효',missing:'2026 · 실종',tower:'2026 · 실종',match:'2026 · 일치',court:'재판',end:'남은 것',outro:''};
+window.seek=function(x){t=x;AI=0;g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.fillStyle='#04070a';g.fillRect(0,0,W,H);
+ TL.scenes.forEach(([n,a,b],i)=>{if(t>=a&&t<b){g.save();SC[n](a,b);g.restore();
+  // 비네트
+  let v=g.createRadialGradient(W/2,H*.46,420,W/2,H*.46,1180);v.addColorStop(0,'rgba(0,0,0,0)');v.addColorStop(1,'rgba(0,0,0,.72)');g.globalCompositeOperation='multiply';g.fillStyle=v;g.fillRect(0,0,W,H);g.globalCompositeOperation='source-over';
+  if(LAB[n]){g.fillStyle=RED;g.fillRect(70,62,8,36);T(LAB[n],94,82,32,{a:'left',w:700,c:'#dfe3e3'})}
+  A(AI,()=>T('AI 생성 이미지 · 재연',1850,82,26,{a:'right',w:500,c:'rgba(255,255,255,.55)'}));
+  const f=Math.min(io((t-a)/.35),io((b-t)/.3));if(i&&f<1){g.fillStyle=`rgba(0,0,0,${1-f})`;g.fillRect(0,0,W,H)}}});
+ const q=TL.caps.find(k=>t>=k[0]&&t<k[1]);if(q){A(Math.min(1,(t-q[0])/.12),()=>{g.font='700 54px P';const w=g.measureText(q[2]).width;g.fillStyle='rgba(0,0,0,.58)';g.beginPath();g.roundRect(W/2-w/2-30,918,w+60,86,8);g.fill();T(q[2],W/2,963,54,{c:'#fff',sh:6})})}
+ const n=NOISE[Math.floor(t*12)%NOISE.length];g.globalAlpha=.07;g.globalCompositeOperation='overlay';g.drawImage(n,-hash(Math.floor(t*12))*200,-hash(Math.floor(t*12)+9)*200,2200,1300);g.globalCompositeOperation='source-over';g.globalAlpha=1;
+ const e=TL.dur-t;if(e<1.2){g.fillStyle=`rgba(0,0,0,${1-cl(e/1.2)})`;g.fillRect(0,0,W,H)}};
+window.init=async function(tl,names){TL=tl;await Promise.all(['800 20px NM','500 20px P','700 20px P','900 20px P'].map(f=>document.fonts.load(f,'가A')));for(const n of names){const im=new Image();im.src=`img/${n}.png`;try{await im.decode();IM[n]=im}catch(e){}}
+ let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;for(let k=0;k<6;k++){const q=document.createElement('canvas');q.width=1100;q.height=650;const x=q.getContext('2d'),d=x.createImageData(1100,650);for(let i=0;i<d.data.length;i+=4){d.data[i]=d.data[i+1]=d.data[i+2]=r()*255;d.data[i+3]=255}x.putImageData(d,0,0);NOISE.push(q)}return Object.keys(IM)};
+</script>
