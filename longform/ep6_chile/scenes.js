@@ -73,4 +73,4 @@ function ladder(p){dark(1);const q=g.createLinearGradient(1120,0,1600,0);q.addCo
 function up(p,m){sec(9,{dep:0,rock:1,h:[[RX,.97,1,GN]]});const u=(t*.42)%1,y=ry(.95)+(GY-ry(.95))*io(u);g.fillStyle='#fff';g.shadowColor=YL;g.shadowBlur=26;g.beginPath();g.roundRect(RX-15,y-38,30,76,14);g.fill();g.shadowBlur=0;T(m?'쉬지 않고':'한 명씩',440,330,54,{w:500});S(m?'약 22시간':'구조',440,450,150,{c:YL})}
 LAB={mine:'산호세 광산',fall:'2010년 8월 5일',ladder:'탈출구',food:'버티기',above:'땅 위',day17:'17일째',wait:'기다림',plan:'플랜 B',rescue:'구조',after:'그 뒤',end:'함께'};
 HUD=()=>{const a=E('ladder_0'),z=E('rescue_6');if(t<a||t>z)return;chipR('매몰',Math.round(stepV([['ladder_0',1],['food_2',3],['food_4',10],['above_0',12],['day17_0',17],['wait_0',18],['wait_3',30],['plan_0',65],['rescue_0',69]]))+'일째',YL,io((t-a)/.5)*(1-io((t-z+.4)/.4)))};
-var THUMB=['hole'];window.thumb=thumbT('hole',[['지하 700m',230,185],['69일',520,330,YL],['33명은 살아 있었다',850,145]],{br:1.05,sa:.8});
+var THUMB=['tunnel'];window.thumb=thumbT('tunnel',[['지하 700m',230,185],['69일',520,330,YL],['33명은 살아 있었다',850,145]],{br:1.05,sa:.8});
