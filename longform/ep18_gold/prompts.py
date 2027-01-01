@@ -1,0 +1,16 @@
+P={
+"ring":"small plain gold baby rings in an open little red velvet box, macro, warm light on dark",
+"jewel":"gold rings, necklaces and hairpins piled on a dark cloth, warm spotlight",
+"street":"RAW:cinematic film still, empty seoul office street in winter 1997, closed shops, grey morning, desaturated cold teal tones, film grain, no people, no text",
+"factory":"closed factory with rusty gate, winter, grey sky, 1990s",
+"won":"empty bank counter with a small scale, 1990s office interior, dim light",
+"closet":"old dark wooden wardrobe with a drawer slightly open, warm light inside",
+"scale":"gold rings on a brass balance scale, macro, dark background, warm light",
+"melt":"molten gold pouring into a mold, bright orange glow, dark workshop, sparks",
+"bars":"stack of gold bars on a dark table, dramatic light",
+"ship":"cargo port at night with a container ship and cranes, sea fog",
+"vault":"bank vault interior with empty metal shelves, cold light",
+"night":"seoul city skyline at night with river and bridge lights, misty",
+"dawn":"seoul city skyline at sunrise, warm golden light, hopeful",
+"snow":"snowy old seoul alley in the evening, warm window lights, 1990s",
+}

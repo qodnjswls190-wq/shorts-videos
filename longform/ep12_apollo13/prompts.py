@@ -1,0 +1,15 @@
+P={
+"earth":"planet earth seen far away from space, small blue sphere in black space, stars",
+"moon":"grey cratered lunar surface seen from low orbit, black sky, strong side light",
+"rocket":"launch pad at night with bright floodlights and smoke, tall gantry tower, 1970",
+"control":"1970 mission control room with rows of consoles and screens, empty chairs, dim light",
+"cabin":"cramped interior of a 1960s spacecraft cabin, many switches and gauges, dark, cold blue light",
+"switch":"old metal toggle switches on a spacecraft panel, macro close up, one warning light red",
+"window":"small round spacecraft window looking out to dark space, frost on the glass",
+"frost":"water droplets and frost on a metal control panel, macro, cold light",
+"table":"wooden table with plastic bags, cardboard, grey tape roll and hoses, top light, 1970",
+"tv":"old 1970 television set in a dark living room, grey screen glow",
+"ocean":"calm pacific ocean at morning, wide horizon, soft light, clouds",
+"fire":"fiery orange glow and sparks streaks against black, atmospheric reentry heat, abstract",
+"tank":"round metal spherical tank with pipes in a 1960s engineering workshop, dim light",
+}

@@ -1,0 +1,16 @@
+P={
+"drop":"single drop of dark red blood in a small glass tube, macro, laboratory light",
+"tube":"tiny glass vials in a steel tray, clean laboratory, macro, cold light",
+"campus":"california university campus arcade with arches at dusk, palm trees",
+"lab":"modern laboratory with closed machines and blue light, glass walls, night",
+"machine":"plain black box shaped laboratory machine on a white table, dark room, spotlight, mysterious",
+"stage":"empty stage with one spotlight and a stool, large dark auditorium",
+"board":"modern glass boardroom with a long table at night, city lights outside",
+"pharmacy":"clean american pharmacy aisle with shelves, cold light, empty",
+"door":"frosted glass office door closed in a corridor, light behind, secretive",
+"phone":"phone and a notebook on a cafe table at night, rain on the window",
+"news":"newspaper printing press with running paper, blurred, dark industrial",
+"empty":"abandoned modern office, unplugged cables, empty desks, grey light",
+"court":"empty american courtroom with wooden benches and judge desk, dim light",
+"results":"stack of medical report papers in a clinic office, close up, unreadable, dim light",
+}

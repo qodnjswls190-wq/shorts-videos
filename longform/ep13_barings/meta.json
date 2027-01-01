@@ -1,0 +1,21 @@
+{
+ "title": "직원 한 명이 무너뜨린 233년 된 은행",
+ "first": "책상 위의 쪽지",
+ "alts": [
+  "1조 원을 숨긴 28살 직원, 베어링스 은행 파산",
+  "2만 파운드 실수가 은행을 삼켰다"
+ ],
+ "desc": "1995년 2월, 영국의 명문 베어링스 은행이 파산했습니다.\n싱가포르의 직원 한 명이 숨긴 손실이 어떻게 은행 전체를 무너뜨렸는지 정리했습니다.",
+ "notes": [
+  "첫 실수에 대한 이야기는 리슨 본인의 설명을 바탕으로 합니다.",
+  "원화 환산은 당시 환율로 계산한 대략의 값입니다.",
+  "투자 권유가 아닙니다."
+ ],
+ "src": [
+  "https://www.rba.gov.au/publications/bulletin/1995/nov/1.html",
+  "https://www.gov.uk/government/publications/report-into-the-collapse-of-barings-bank",
+  "https://eresources.nlb.gov.sg/infopedia/articles/SIP_1531_2009-06-11.html",
+  "https://thejournal.ie/nick-leeson-barings-1957799-Feb2015"
+ ],
+ "tags": "#베어링스 #금융 #실화"
+}

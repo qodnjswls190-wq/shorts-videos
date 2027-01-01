@@ -1,0 +1,16 @@
+P={
+"andes":"vast snow covered andes mountain range at dusk, jagged peaks, wide aerial view",
+"peak":"steep snowy mountain summit ridge in strong wind, blowing snow, dramatic sky",
+"cloud":"dense grey clouds hiding dark mountain peaks, aerial view, ominous",
+"wreck":"snow covered broken airplane fuselage tube half buried in deep snow on a glacier, mountains behind, distant view",
+"inside":"dark interior of an old damaged airplane cabin, frost on the walls, snow on the floor, faint light from small windows",
+"radio":"old 1970s portable transistor radio on a blanket, frost, close up, dim light",
+"night":"snowfield valley under a freezing starry night sky, mountains silhouette",
+"avalanche":"huge avalanche of snow rushing down a mountain slope, powder cloud",
+"footprints":"single line of footprints in deep snow leading toward distant mountains",
+"endless":"endless rows of snowy mountain peaks to the horizon, pale morning light",
+"river":"cold mountain river rushing through a green valley, rocks, evening light",
+"rider":"RAW:cinematic film still, distant silhouette of a man on horseback on a grassy river bank at dusk, mountains behind, desaturated teal tones, film grain, no text",
+"paper":"crumpled handwritten paper note and a pencil on a river stone, close up, unreadable scribble",
+"dawn":"warm sunrise light over snowy mountains, hopeful, golden edge light",
+}

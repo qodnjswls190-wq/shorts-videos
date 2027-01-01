@@ -1,0 +1,15 @@
+P={
+"tulip":"single red and white striped flame tulip in a dark room, dutch golden age still life, dramatic side light",
+"bulb":"single brown tulip bulb on a dark wooden table, spotlight, macro",
+"canal":"17th century amsterdam canal houses at dusk, calm water, old wooden boats",
+"ship":"old dutch sailing ships in a misty harbour, 17th century, dawn",
+"garden":"small 17th century walled flower garden with a few tulips, mist, morning",
+"tavern":"dim 17th century dutch tavern interior, wooden tables, candles, pewter mugs, empty",
+"contract":"old parchment contract with a wax seal and a quill, candle light, close up",
+"house":"old dutch brick house with a stepped gable at night, one lit window",
+"field":"bare winter field with frozen soil rows, low mist, grey sky",
+"auction":"17th century auction hall with empty wooden benches and a small podium, candle light",
+"coins":"pile of old gold and silver coins on dark wood, 17th century, candle light",
+"wither":"withered dried tulip with fallen petals on a dark table, dramatic light",
+"archive":"stacks of very old documents and bound books in an archive, dust, window light",
+}

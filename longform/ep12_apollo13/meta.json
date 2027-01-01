@@ -1,0 +1,20 @@
+{
+ "title": "산소탱크가 터진 우주선, 달 대신 지구로",
+ "first": "32만 km 밖의 폭발",
+ "alts": [
+  "아폴로 13호, 세 사람이 살아 돌아온 방법",
+  "비닐봉지와 테이프가 우주비행사를 살렸다"
+ ],
+ "desc": "1970년 4월, 달로 가던 아폴로 13호의 산소탱크가 폭발했습니다.\n전기도 물도 모자란 우주선에서 세 사람이 살아 돌아온 나흘을 정리했습니다.",
+ "notes": [
+  "우주선과 궤도 그림은 실제 비율이 아닌 도식입니다.",
+  "온도와 거리는 시점과 자료에 따라 조금씩 다릅니다."
+ ],
+ "src": [
+  "https://www.nasa.gov/history/detailed-chronology-of-events-surrounding-the-apollo-13-accident/",
+  "https://www.nasa.gov/wp-content/uploads/static/history/SP-350/ch-13-3.html",
+  "https://www.nasa.gov/history/alsj/a13/a13_LIOH_Adapter.html",
+  "https://www.popsci.com/blog-network/vintage-space/recipe-apollo-13s-disaster/"
+ ],
+ "tags": "#아폴로13 #우주 #실화"
+}
