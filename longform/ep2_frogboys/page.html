@@ -61,14 +61,14 @@ water(a,b){A(1-on('water_2',.4),()=>{dark(1);bg('mountain',a,E('water_2'),{br:.3
  bg('lights',E('water_5'),E('water_7'),{z1:1.14,br:.85});A(on('water_5',.5)*(1-on('water_6',.3)),()=>{T('당시 수사를 지휘한',W/2,360,54,{w:500});S('경찰 간부의 말',W/2,480,130)});
  A(on('water_6',.4)*(1-on('water_7',.4)),()=>{dark(.35);S('저수지 중심의 수색,',W/2,370,120);A(on('water_6_1',.4),()=>S('가장 부끄럽다',W/2,540,150,{c:RED}))});
  mt(on('water_7',.5),()=>{ponds(1);const k=ez((t-E('water_7')-.4)/1.2);g.fillStyle=`rgba(232,57,43,${.34*k})`;g.fillRect(0,205,W,190);g.setLineDash([18,14]);line(0,395,W,395,k,RED,5);g.setLineDash([])});A(on('water_7',.5,.5),()=>{S('8부 능선',W/2,320,110);T('제대로 수색했다면 더 일찍',W/2,560,54,{w:500})})},
-nation(a,b){bg('truck',E('nation_2'),E('nation_3'),{px:80,z0:1.1,z1:1.14,br:.75});bg('flyers',E('nation_3'),E('nation_4'),{z0:1.02,z1:1.14,br:.6});bg('phone',E('nation_5'),b,{z1:1.18,br:.72});
+nation(a,b){bg('truck',E('nation_2'),E('nation_3'),{px:80,z0:1.1,z1:1.14,br:.75});bg('flyers',E('nation_3'),E('nation_4'),{z0:1.02,z1:1.14,br:.6});bg('phone',E('nation_5'),b,{z1:1.12,br:.5});
  A(1-on('nation_1',.4),()=>{dark(1);bg('dawn',a,E('nation_1'),{br:.35});T('두 번째 이유',W/2,340,52,{w:500,ls:6});A(on('nation_0_1',.5),()=>S('산 밖으로 향한 시선',W/2,480,140))});
  A(on('nation_1',.5)*(1-on('nation_2',.4)),()=>{dark(1);const k=on('nation_1_1',.5);for(const[x,h,s,al]of[[570,'비판','초기에 단순 가출로 무게',1],[1350,'법원','범죄 가능성 배제로 볼 수 없어',k]])A(al,()=>{g.fillStyle='rgba(20,30,35,.95)';g.fillRect(x-350,270,700,360);g.fillStyle=x<900?RED:'#6f97a3';g.fillRect(x-350,270,700,9);S(h,x,400,100);T(s,x,530,44,{w:500,c:'#d5dadb'})})});
  tag('nation_2','nation_3','생업을 접은 부모들','아이들 사진을 걸고 전국으로');
  A(on('nation_3',.5)*(1-on('nation_4',.4)),()=>{T('1993년 보도 기준',W/2,215,40,{w:500,c:DIM});T('실종 전단',W/2,310,50,{w:500});S(num('nation_3',2.4,787)+'만 장',W/2,430,170);A(on('nation_3_1',.5),()=>T('현상금  4,200만 원',W/2,610,68,{c:'#ffcf5c'}))});
  A(on('nation_4',.4)*(1-on('nation_5',.4)),()=>{dark(1);const r=.9+.1*hash(Math.floor(t*14)),q=g.createRadialGradient(W/2,430,60,W/2,430,820);q.addColorStop(0,`rgba(205,200,180,${.34*r})`);q.addColorStop(1,'rgba(0,0,0,0)');g.fillStyle=q;g.fillRect(0,0,W,H);g.strokeStyle='rgba(230,225,205,.5)';g.lineWidth=3;g.strokeRect(460,180,1000,560);T('1992년 개봉',W/2,350,46,{w:500});S('영화가 된 사건',W/2,470,130)});
- A(on('nation_5',.5)*(1-on('nation_6',.4)),()=>{A(1-on('nation_5_1',.3),()=>S('커지는 관심',W/2,430,140));A(on('nation_5_1',.3),()=>{S('거짓 제보',W/2,370,140,{c:RED});A(on('nation_5_1',.3,.8),()=>S('장난 전화',W/2,550,140,{c:RED}))})});
- A(on('nation_6',.5),()=>{T('접수된 제보',W/2,290,50,{w:500});S(num('nation_6',1.4,570)+'여 건',W/2,420,180);A(on('nation_6_1',.5),()=>S('결정적 단서  0',W/2,610,110,{c:RED}))})},
+ A(on('nation_5',.5)*(1-on('nation_6',.4)),()=>{A(1-on('nation_5_1',.3),()=>S('커지는 관심',1330,430,130));A(on('nation_5_1',.3),()=>{S('거짓 제보',1330,370,140,{c:RED});A(on('nation_5_1',.3,.8),()=>S('장난 전화',1330,550,140,{c:RED}))})});
+ A(on('nation_6',.5),()=>{T('접수된 제보',1330,290,50,{w:500});S(num('nation_6',1.4,570)+'여 건',1330,420,170);A(on('nation_6_1',.5),()=>S('결정적 단서  0',1330,610,105,{c:RED}))})},
 father(a,b){bg('archive',E('father_1'),E('father_2'),{br:.4});bg('floor',E('father_3'),E('father_5'),{z0:1.02,z1:1.18,br:.72});bg('chair',E('father_5'),b,{z0:1,z1:1.14,br:.72});
  A(1-on('father_1',.4),()=>{dark(1);S('1996년',W/2,440,240,{c:RED})});
  A(on('father_1',.5)*(1-on('father_2',.4)),()=>{T('한 심리학 박사의 주장',W/2,340,52,{w:500});S('“범인을 안다”',W/2,480,160)});
@@ -80,7 +80,7 @@ found(a,b){bg('forest',a,E('found_1'),{z1:1.12,br:.75});bg('acorns',E('found_1')
  A(on('found_0',.5)*(1-on('found_1',.4)),()=>S('2002. 9. 26.',W/2,440,190));A(on('found_1_1',.6)*(1-on('found_2',.4)),()=>{S('산속에서 발견되다',W/2,430,130)});
  mid2('found_2','found_3','실종된 지','11년 6개월 만');
  mt(on('found_3',.6),()=>{});A(on('found_3',.5,.3),()=>{const x1=700,y1=640,x2=1180,y2=420,k=on('found_4_1',1.2);g.fillStyle=IV;g.beginPath();g.arc(x1,y1,13,0,7);g.fill();T('사라진 곳',x1,y1+52,40,{w:700});g.setLineDash([16,13]);line(x1,y1,x2,y2,k,'#ffcf5c',6);g.setLineDash([]);ring(x2,y2,62,54,ez((t-E('found_3')-.6)/.7),9,2);g.fillStyle=RED;g.beginPath();g.arc(x2,y2,14,0,7);g.fill();T('세방골',x2+150,y2-10,50);A(k,()=>S('약 2km',870,470,84,{c:'#ffcf5c'}));T('이해를 돕기 위한 그림 · 실제 지형과 다름',W/2,860,28,{w:500,c:DIM})})},
-dispute(a,b){bg('forest',a,E('dispute_3'),{z0:1.02,z1:1.2,br:.5});bg('lab',E('dispute_4'),E('dispute_5'),{br:.55});bg('mountain',E('dispute_6'),b,{br:.5});
+dispute(a,b){bg('forest',a,E('dispute_4'),{z0:1.02,z1:1.2,br:.48});bg('lab',E('dispute_4'),E('dispute_5'),{br:.55});bg('mountain',E('dispute_6'),b,{br:.5});
  A(on('dispute_0',.5)*(1-on('dispute_1',.4)),()=>S('끝나지 않은 논란',W/2,440,150));
  A(on('dispute_1',.5)*(1-on('dispute_2',.4)),()=>{T('법의학자 없이 먼저 발굴',W/2,340,56,{w:500});A(on('dispute_1_1',.5),()=>S('현장 훼손 지적',W/2,480,160,{c:RED}))});
  const two=(k1,k2,A1,A2,c1=RED,c2='#6f97a3')=>[[570,A1,k1,c1],[1350,A2,k2,c2]].forEach(([x,[h,s],k,c])=>A(k,()=>{g.fillStyle='rgba(14,21,25,.93)';g.fillRect(x-350,270,700,360);g.fillStyle=c;g.fillRect(x-350,270,700,9);T(h,x,365,46,{w:500,c:'#d5dadb'});S(s,x,495,88)}));
@@ -115,5 +115,5 @@ window.seek=function(x){t=x;AI=0;g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.f
 window.init=async function(tl,names){TL=tl;await Promise.all(['800 20px NM','500 20px P','700 20px P','900 20px P'].map(f=>document.fonts.load(f,'가A')));for(const n of names){const im=new Image();im.src=`img/${n}.png`;try{await im.decode();IM[n]=im}catch(e){}}
  let s=7;const r=()=>(s=(s*16807)%2147483647)/2147483647;for(let k=0;k<6;k++){const q=document.createElement('canvas');q.width=1100;q.height=650;const x=q.getContext('2d'),d=x.createImageData(1100,650);for(let i=0;i<d.data.length;i+=4){d.data[i]=d.data[i+1]=d.data[i+2]=r()*255;d.data[i+3]=255}x.putImageData(d,0,0);NOISE.push(q)}return Object.keys(IM)};
 </script>
-<script>window.thumb=function(){t=0;g.globalAlpha=1;g.fillStyle='#04070a';g.fillRect(0,0,W,H);bg('mountain',-5,99,{z0:1.02,z1:1.02,br:.8,hold:1,sa:.25});const q=g.createLinearGradient(0,0,0,H);q.addColorStop(0,'rgba(0,0,0,.35)');q.addColorStop(1,'rgba(0,0,0,.45)');g.fillStyle=q;g.fillRect(0,0,W,H);kidsRow(1400,705,285);ring(1400,560,465,262,1,18,2);
-S('11년 뒤,',90,330,170,{a:'left',c:'#fff'});S('그 산에서',90,570,210,{a:'left',c:RED});S('발견됐다',90,810,190,{a:'left',c:'#fff'})}</script>
+<script>window.thumb=function(){t=0;g.globalAlpha=1;g.fillStyle='#04070a';g.fillRect(0,0,W,H);bg('mountain',-5,99,{z0:1.02,z1:1.02,br:.8,hold:1,sa:.25});const q=g.createLinearGradient(0,0,0,H);q.addColorStop(0,'rgba(0,0,0,.35)');q.addColorStop(1,'rgba(0,0,0,.45)');g.fillStyle=q;g.fillRect(0,0,W,H);kidsRow(1425,705,275);ring(1425,565,440,262,1,18,2);
+S('11년 뒤,',90,330,170,{a:'left',c:'#fff'});S('그 산에서',80,570,200,{a:'left',c:RED});S('발견됐다',90,810,190,{a:'left',c:'#fff'})}</script>
