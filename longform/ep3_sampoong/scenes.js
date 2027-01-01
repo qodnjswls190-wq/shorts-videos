@@ -19,6 +19,13 @@ function bld(cr,col,o={}){g.save();const sky=g.createLinearGradient(0,0,0,GY);sk
 function pillar(x,r,n,al,c,a,b){A(al,()=>{g.fillStyle='#59686d';g.beginPath();g.arc(x,430,r,0,7);g.fill();g.strokeStyle='#93a5aa';g.lineWidth=5;g.stroke();for(let i=0;i<n;i++){const q=i/n*6.283;g.fillStyle=c;g.beginPath();g.arc(x+Math.cos(q)*r*.76,430+Math.sin(q)*r*.76,13,0,7);g.fill()}S(a,x,420,76);T(b,x,690,58,{c})})}
 function slit(k,wide=1){dark(1);const w=300*wide,h=100*wide,x=W/2,y=430,q=g.createRadialGradient(x,y,10,x,y,720);q.addColorStop(0,`rgba(255,235,190,${.5*k})`);q.addColorStop(1,'rgba(255,235,190,0)');g.fillStyle=q;g.fillRect(0,0,W,H);g.shadowColor='#ffe9bd';g.shadowBlur=90*k;g.fillStyle=`rgba(255,240,208,${k})`;g.beginPath();const n=26;for(let i=0;i<n;i++){const a=i/n*6.283,r=1+(hash(i+2)-.5)*.3;g.lineTo(x+Math.cos(a)*w*r,y+Math.sin(a)*h*r)}g.closePath();g.fill();g.shadowBlur=0}
 function dims(){const c='#ffcf5c';line(W/2-300,590,W/2+300,590,1,c,5);T('30cm',W/2,645,60,{c});line(W/2+370,330,W/2+370,530,1,c,5);T('10cm',W/2+480,430,60,{c})}
+// 잔해 속 빈 공간: 기울어진 슬래브 사이의 틈
+function nook(p,o={}){dark(1);const L=.8+.12*Math.sin(t*1.3)+.05*Math.sin(t*7),q=g.createRadialGradient(960,560,20,960,560,430);q.addColorStop(0,`rgba(255,214,140,${(o.l||.42)*L})`);q.addColorStop(1,'rgba(255,214,140,0)');g.fillStyle=q;g.fillRect(0,0,W,H);
+ const sl=(pts,c,sd)=>{const gr=g.createLinearGradient(0,150,0,900);gr.addColorStop(0,c[0]);gr.addColorStop(1,c[1]);g.fillStyle=gr;g.beginPath();pts.forEach(([x,y],i)=>{const n=pts[(i+1)%pts.length];for(let k=0;k<14;k++){const u=k/14;g.lineTo(x+(n[0]-x)*u+(hash(sd+i*20+k)-.5)*13,y+(n[1]-y)*u+(hash(sd+i*31+k+5)-.5)*13)}});g.closePath();g.fill()};
+ sl([[-60,-40],[1980,-40],[1980,300],[1180,330],[700,395],[-60,250]],['#0c1113','#20292c'],1);sl([[-60,200],[640,385],[735,440],[560,790],[-60,830]],['#161d20','#0d1214'],200);sl([[1980,240],[1200,330],[1250,520],[1400,790],[1980,830]],['#1a2225','#0d1214'],400);sl([[-60,765],[1980,745],[1980,1130],[-60,1130]],['#23292a','#07090a'],600);
+ g.strokeStyle='#4a3a30';g.lineWidth=8;for(const[x,y,a,b]of[[735,420,60,70],[1160,335,-30,90],[1215,420,-70,40],[860,380,15,60]]){g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+a*.2,y+b*.7,x+a,y+b);g.stroke()}
+ for(let i=0;i<26;i++){const x=720+hash(i)*520+18*Math.sin(t*.4+i),y=420+((hash(i+50)*340+t*(6+9*hash(i+8)))%340);g.fillStyle=`rgba(255,226,170,${.14+.2*hash(i+3)})`;g.beginPath();g.arc(x,y,1.5+2*hash(i+4),0,7);g.fill()}
+ if(o.dim)A(io((p-o.dim)/.5),()=>{const c='#ffcf5c';line(700,720,1290,720,1,c,5);T('폭 150cm',990,680,46,{c});line(1010,400,1010,640,1,c,5);T('높이 120cm',1140,520,46,{c})})}
 const day=(d,h)=>p=>{T(d,W/2,290,54,{w:500,ls:4});S(Math.round(h*ez(p/1.3))+'시간',W/2,450,210)};
 function bars(p){dark(1);[['최명석',230],['유지환',285],['박승현',377]].forEach(([n,h],i)=>{const y=270+i*170,k=ez((p-.3-i*.45)/1.1);T(n,420,y,60,{a:'right',c:i==2?'#ffcf5c':IV});g.fillStyle='rgba(255,255,255,.1)';g.fillRect(470,y-32,1000,64);g.fillStyle=i==2?RED:'#6f97a3';g.fillRect(470,y-32,1000*h/377*k,64);A(k,()=>S(Math.round(h*k)+'시간',1500,y,64,{a:'left'}))});T('1995년 당시 보도 기준 매몰 시간',W/2,780,34,{w:500,c:DIM})}
 V=[
@@ -53,8 +60,8 @@ V=[
 ['first_3',['digger',{br:.45}],two('생존자 구조','→ 시신 수습',{d:1,c2:'#8f999c'})],
 ['choi_0',['digger',{br:.7,z0:1.16,z1:1.05}],big('11일째 아침',{sz:170})],
 ['choi_1',['digger',{br:.5,z0:1.16,z1:1.05}],p=>{T('최명석 · 20세',W/2,290,58,{w:700});S(Math.round(230*ez(p/1.3))+'시간',W/2,450,210,{c:'#ffcf5c'})}],
-['choi_2',['void',{br:.95}],p=>A(io((p-1.2)/.6),()=>S('에스컬레이터 밑 빈 공간',W/2,330,110))],
-['choi_3',['drip',{br:.8}],big('고인 물',{sz:150})],['choi_3_1',['box',{br:.75}],big('종이상자',{sz:150})],
+['choi_2',null,p=>{nook(p,{dim:2});A(io((p-1)/.6),()=>S('에스컬레이터 밑 빈 공간',W/2,230,110))}],
+['choi_3',['drip',{br:.8}],big('고인 물',{sz:150,y:270})],['choi_3_1',['box',{br:.75}],big('종이상자',{sz:150})],
 ['choi_4',['rubble',{br:.45}],big('현장을 바꾼 구조',{sz:140})],
 ['choi_5',['lamp',{br:.5}],p=>{const k=io((p-1.7)/.5);S('시신을 찾는 작업',W/2,350,100,{c:'#8f999c'});line(W/2-400,350,W/2+400,350,ez((p-1)/.5),RED,9);A(k,()=>S('산 사람을 찾는 작업',W/2,540,140,{c:'#ffcf5c'}))}],
 ['yoo_0',['rubble',{br:.5}],day('13일째',285)],
@@ -63,9 +70,9 @@ V=[
 ['yoo_3',['coffee',{br:.8}],p=>S('“냉커피를 실컷”',W/2,330,140)],
 ['park_0',null,p=>{bld(1,1,{tower:1,pts:[[1180,735,1]]});ring(1180,735,80,66,ez((p-1.2)/.8),9,3)}],
 ['park_1',['kidsshop',{br:.55,sa:.45}],tag('박승현 · 19세','지하 아동복 매장 직원')],
-['park_2',['void',{br:.6,z0:1.2,z1:1.06}],null],
+['park_2',null,p=>nook(p,{l:.2})],
 ['park_3',['drip',{br:.65}],p=>{T('“떨어지는 물로 버텼다”',W/2,350,76);A(io((p-2.3)/.5),()=>T('“물도 음식도 없었다”',W/2,490,76));A(io((p-2.3)/.5),()=>T('기록마다 다른 이야기',W/2,620,40,{w:500,c:DIM}))}],
-['park_4',['void',{br:.4,z0:1.05,z1:1.15}],null],
+['park_4',null,p=>nook(p,{l:.14*(1-.5*cl(p/4))})],
 ['park_5',null,p=>{dark(1);S('하루만 더 참자',W/2,440,190)}],
 ['rescue_0',['digger',{br:.6}],mid('7월 15일','오전 10:55',{sz:180})],
 ['rescue_1',['digger',{br:.75,z0:1.1,z1:1.24}],null],
@@ -85,9 +92,9 @@ V=[
 ['outro',['rubble',{br:.3}],p=>{S('무엇을 떠올리며',W/2,350,120);S('버텼을까요?',W/2,520,150,{c:RED});A(io((t-E('outro_1')-2)/.5),()=>{T('자료: MBC · 한국일보 · 경향신문 · 한국경제 · SBS · 서울시 · 위키백과 등',W/2,800,32,{w:500,c:'#d5dadb'});T('단면도는 이해를 돕기 위한 그림 · 배경 이미지와 음성은 AI로 제작했습니다',W/2,855,32,{w:500,c:'#d5dadb'})})}],
 ];
 V.forEach(v=>{if(v[1]&&v[1][0]=='memorial')v[1][0]='park'});
-LAB={before:'1995. 6. 29. · 그날',cause:'왜 무너졌나',fall:'오후 5시 57분',first:'구조 3일째',choi:'첫 번째 생존자',yoo:'두 번째 생존자',park:'마지막 한 사람',rescue:'17일째',after:'그 뒤',end:'2001년'};
+LAB={before:'1995. 6. 29. · 그날',cause:'왜 무너졌나',fall:'오후 5시 57분',first:'구조 현장',choi:'첫 번째 생존자',yoo:'두 번째 생존자',park:'마지막 한 사람',rescue:'17일째',after:'그 뒤',end:'2001년'};
 const KF=()=>[['fall_4',0],['first_0',51],['first_2',120],['choi_0',230],['yoo_0',285],['park_0',300],['park_5',360],['rescue_0',377]];
 HUD=()=>{if(t<E('fall_4')+1||t>E('rescue_6'))return;const k=KF();let h=0;k.forEach(([q,v],i)=>{if(t>=E(q)){const n=k[i+1],p=i?k[i-1][1]:0;h=p+(v-p)*ez((t-E(q))/1.5);if(n&&n[1]>v&&!['choi_0','yoo_0','first_0'].includes(q))h+=0}});
  A(io((t-E('fall_4')-1)/.6)*(1-io((t-E('rescue_6')+.4)/.4)),()=>{g.fillStyle='rgba(0,0,0,.5)';g.fillRect(1560,112,290,66);T('매몰',1625,147,32,{w:500,c:DIM,sh:0});T(String(Math.round(h)).padStart(3,'0')+'시간',1835,147,42,{a:'right',c:'#ffcf5c',sh:0})})};
-var THUMB=['hole','void'];
+var THUMB=['hole'];
 window.thumb=()=>{t=0;dark(1);bg('hole',-5,99,{z0:1.05,z1:1.05,br:.75,hold:1,sa:.3});const q=g.createLinearGradient(0,0,W,0);q.addColorStop(0,'rgba(0,0,0,.75)');q.addColorStop(1,'rgba(0,0,0,.05)');g.fillStyle=q;g.fillRect(0,0,W,H);S('무너진 백화점',85,250,150,{a:'left',c:'#fff'});S('377시간',75,540,330,{a:'left',c:RED});S('그 안에 사람이 있었다',90,845,140,{a:'left',c:'#fff'})};
