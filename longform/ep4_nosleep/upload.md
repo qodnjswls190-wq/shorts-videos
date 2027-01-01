@@ -37,7 +37,7 @@
 - https://archive.cdc.gov/www_cdc_gov/niosh/emres/longhourstraining/impaired.html
 - https://pubmed.ncbi.nlm.nih.gov/2928622/
 - https://www.nih.gov/news-events/nih-research-matters/sleep-deprivation-increases-alzheimers-protein
-- https://www.koreajoongangdaily.com/news/2025-07-28/national/socialAffairs/Koreans-watch-screens-more-as-sleep-work-and-study-times-drop-data-suggests/2362884
+- https://magazine.hankyung.com/business/article/202503131405b
 
 #수면 #불면증 #과학실험
 
