@@ -50,13 +50,13 @@ V=[
 ['sleep_0',['lab',{br:.6}],mid('1964년 1월 8일','264시간, 종료',{sz:160})],
 ['sleep_1',['bed',{br:.75}],p=>A(io((p-1.4)/.5),()=>{T('그날 잔 시간',W/2,310,54,{w:500});S('약 14시간',W/2,460,200,{c:YL})})],
 ['sleep_2',null,p=>{dark(1);[['깨어 있던 시간',264,RED],['그날 잔 시간',14,YL]].forEach(([s,v,c],i)=>{const y=330+i*210,k=ez((p-.2-i*1.4)/1.1);T(s,560,y,54,{a:'right',w:700});g.fillStyle=c;g.fillRect(610,y-40,980*v/264*k,80);A(k,()=>S(v+'시간',610+980*v/264*k+(i?30:-30),y,70,{a:i?'left':'right'}))})}],
-['sleep_3',['bed',{br:.45}],p=>{[[570,'디멘트','“정신 문제 없었다”','#6f97a3',0]].forEach(cardf(p))}],
-['sleep_4',['bed',{br:.45}],p=>{[[570,'디멘트','“정신 문제 없었다”','#6f97a3',-9],[1350,'관찰한 의사','더 심각한 증상 기록',RED,1]].forEach(cardf(p))}],
+['sleep_3',['bed',{br:.45}],p=>{[[570,'디멘트','정신 문제 없었다','#6f97a3',0]].forEach(cardf(p))}],
+['sleep_4',['bed',{br:.45}],p=>{[[570,'디멘트','정신 문제 없었다','#6f97a3',-9],[1350,'관찰한 의사','더 심각한 증상 기록',RED,1]].forEach(cardf(p))}],
 ['later_0',['old',{br:.6}],big('수십 년 뒤',{sz:190})],
 ['later_1',['old',{br:.5}],p=>A(io((p-1.3)/.5),()=>S('불면증',W/2,430,220,{c:RED}))],
-['later_2',['old',{br:.4}],big('“벌처럼 느껴진다”',{sz:140})],
+['later_2',['old',{br:.4}],big('업보처럼 느껴진다',{sz:140})],
 ['later_3',['old',{br:.3}],mid('실험 때문일까?','원인은 불분명',{sz:150})],
-['body_0',['city',{br:.45}],big('끝까지, 안 자면?',{sz:170})],
+['body_0',['city',{br:.45}],big('끝까지 못 자면?',{sz:170})],
 ['body_1',['maze',{br:.6}],mid('1989년 발표','쥐 실험',{sz:190})],
 ['body_2',['maze',{br:.42}],p=>{T('잠을 완전히 빼앗긴 뒤',W/2,300,54,{w:500});A(io((p-1.8)/.5),()=>S('11일 ~ 32일',W/2,450,200,{c:RED}))}],
 ['body_3',['maze',{br:.3}],mid('뚜렷한 사망 원인','찾지 못했다',{sz:180})],
@@ -79,4 +79,4 @@ const KF=()=>[['why_4_1',0],['day1_2',17],['day1_4',24],['days_0',48],['days_2',
 HUD=()=>{const a=E('day1_0'),z=E('sleep_1');if(t<a||t>z)return;let h=0;const k=KF();k.forEach(([q,v],i)=>{if(t>=E(q)){const o=i?k[i-1][1]:0;h=o+(v-o)*ez((t-E(q))/1.5)}});
  A(io((t-a)/.6)*(1-io((t-z+.4)/.4)),()=>{const r=1-h/264;g.fillStyle='rgba(0,0,0,.5)';g.fillRect(1500,112,350,66);g.strokeStyle=DIM;g.lineWidth=3;g.strokeRect(1520,130,62,30);g.fillStyle=DIM;g.fillRect(1584,138,6,14);g.fillStyle=r<.35?RED:YL;g.fillRect(1524,134,Math.max(3,54*r),22);T(Math.round(h)+'시간째',1835,147,42,{a:'right',c:r<.35?RED:YL,sh:0})})};
 var THUMB=['clock','bed'];
-window.thumb=()=>{t=3;dark(1);bg('clock',-5,99,{z0:1.02,z1:1.02,br:.8,hold:1,sa:.3});const q=g.createLinearGradient(0,0,W,0);q.addColorStop(0,'rgba(0,0,0,.8)');q.addColorStop(1,'rgba(0,0,0,.1)');g.fillStyle=q;g.fillRect(0,0,W,H);S('11일 동안',85,250,170,{a:'left',c:'#fff'});S('안 잔 소년',75,520,260,{a:'left',c:RED});S('마지막 날 생긴 일',90,830,150,{a:'left',c:'#fff'})};
+window.thumb=()=>{t=3;dark(1);bg('clock',-5,99,{z0:1.02,z1:1.02,br:.95,hold:1,sa:.35});const q=g.createLinearGradient(0,0,W,0);q.addColorStop(0,'rgba(0,0,0,0)');q.addColorStop(.42,'rgba(0,0,0,.72)');q.addColorStop(1,'rgba(0,0,0,.72)');g.fillStyle=q;g.fillRect(0,0,W,H);S('11일 동안',1850,240,170,{a:'right',c:'#fff'});S('안 잔 소년',1855,520,255,{a:'right',c:RED});S('마지막 날 생긴 일',1850,830,150,{a:'right',c:'#fff'})};
