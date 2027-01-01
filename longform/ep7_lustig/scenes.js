@@ -9,7 +9,7 @@ const boxD=(p,m)=>{dark(1);const x=W/2,y=470;g.fillStyle='#4a2c1a';g.strokeStyle
  if(m==2){A(.85,()=>{g.fillStyle='#120a06';g.fillRect(x-190,y+10,380,130)});bill(x,y+76,YL);T('미리 넣어 둔 진짜 지폐',x,y+250,54,{c:YL})}};
 V=[
 ['hook_0',B('eiffel',.85),p=>S('1925년, 파리',W/2,420,160)],['hook_1',B('hotel',.8),null],
-['hook_2',B('eiffelday',.6),p=>{S('에펠탑을',W/2,340,150);A(io((p-1.6)/.5),()=>S('고철로 팝니다',W/2,530,190,{c:RED}))}],
+['hook_2',null,p=>{dark(1);tower(1500,900,830);S('에펠탑을',640,340,150);A(io((p-1.6)/.5),()=>S('고철로 팝니다',640,530,165,{c:RED}))}],
 ['hook_3',B('money',.7),p=>A(io((p-.9)/.5),()=>S('팔렸다',W/2,430,240,{c:YL}))],
 ['hook_4',null,onDark(p=>t>E('hook_4_1')?stamp('가짜',W/2,430,(t-E('hook_4_1')-.6)/.35,260):0)],
 ttl('eiffel','에펠탑을','판 남자','1925년, 파리의 사기극',{s2:96,sz:220}),
@@ -20,7 +20,7 @@ ttl('eiffel','에펠탑을','판 남자','1925년, 파리의 사기극',{s2:96,s
 ['idea_0',B('paper',.75),null],['idea_1',B('paper',.5),big2('신문 기사','“에펠탑 관리비가 너무 비싸다”',{sz:110,d:1})],
 ['idea_2',null,onDark(p=>{line(300,520,1620,520,ez(p/2),DIM,5);[[420,'1889','만국박람회로 완공',.2,IV],[1380,'1909','철거 예정',2,RED]].forEach(([x,y,s,d,c])=>A(io((p-d)/.5),()=>{g.fillStyle=c;g.beginPath();g.arc(x,520,17,0,7);g.fill();S(y+'년',x,390,130,{c});T(s,x,630,58)}));A(io((p-1.2)/.5),()=>T('20년',900,460,70,{c:YL}))})],
 ['idea_3',null,onDark(p=>{tower(W/2,830,620);for(let i=0;i<4;i++){const u=((t*.5+i/4)%1);g.strokeStyle=`rgba(143,211,230,${.8*(1-u)})`;g.lineWidth=5;g.beginPath();g.arc(W/2,212,40+330*u,-2.6,-.54);g.stroke()}A(io((p-1.4)/.5),()=>{T('무선 통신',1400,420,54,{w:500});S('철거 취소',1400,530,120,{c:BL})})})],
-['idea_4',B('eiffelday',.5),txt(['그럴듯하다',200])],
+['idea_4',B('paper',.45),txt(['그럴듯하다',200])],
 ['pitch_0',null,p=>letter(p,[['정부 공문',-210,76,'#2b2218',.1],['귀하를 비밀 회의에 초대합니다',-60,64,'#2b2218',.7],['가짜',170,150,RED,2.2]])],
 ['pitch_1',B('hotel',.35),p=>{buyers(p);T('고철업자 6명',W/2,700,64)}],
 ['pitch_2',B('hotel',.5),null],['pitch_3',B('hotel',.3),quote('“이 일은 비밀입니다”',150,430,1.6)],
@@ -49,7 +49,7 @@ ttl('eiffel','에펠탑을','판 남자','1925년, 파리의 사기극',{s2:96,s
 ['capone_4',B('money',.35),txt(['노린 건, 사례금',160,RED,.8])],
 ['fall_0',B('money',.4),p=>A(io((p-.9)/.4),()=>S('위조지폐',W/2,430,220,{c:RED}))],
 ['fall_1',B('chicago',.45),big2('1935년, 뉴욕','체포',{sz:230,c:RED,d:1.2})],
-['fall_2',B('rope',.9),null],['fall_3',B('rope',.5),txt(['“창문 닦는 중입니다”',140,IV,1])],
+['fall_2',null,p=>{rope(p);A(io((p-1.2)/.5),()=>S('탈출',590,430,210))}],['fall_3',null,p=>{rope(p+3.4);A(io((p-1)/.5),()=>S('“창문 닦는 중입니다”',590,400,104))}],
 ['fall_4',B('station',.4),big2('탈출','27일 뒤, 다시 체포',{sz:150})],
 ['fall_5',B('alcatraz',.75),p=>{S('20년',W/2,340,230,{c:RED});A(io((t-E('fall_5_1'))/.5),()=>T('앨커트래즈 교도소',W/2,540,72))}],
 ['fall_6',B('cell',.6),big2('수감 중 사망','1947년',{sz:200})],
@@ -60,5 +60,13 @@ ttl('eiffel','에펠탑을','판 남자','1925년, 파리의 사기극',{s2:96,s
 outro('eiffel','여러분이 들어 본','가장 그럴듯한 사기는?','자료: 스미스소니언 매거진 · 더 몹 뮤지엄 · 에펠탑 공식 사이트 · 퓨투라 등','루스티히의 일화는 과장된 전설이 섞여 있어 기록마다 차이가 있습니다 · 배경 이미지와 음성은 AI로 제작했습니다'),
 ];
 function tower(x,y,h,c='#b08a5a'){g.save();g.translate(x,y);g.strokeStyle=c;g.lineWidth=7;g.lineJoin='round';const w=u=>h*.27*Math.pow(1-u,2.3)+h*.012;for(const s of[-1,1]){g.beginPath();for(let u=0;u<=1;u+=.04)g.lineTo(s*w(u),-h*u);g.stroke();g.beginPath();for(let u=0;u<=.32;u+=.04)g.lineTo(s*w(u)*(.5-.9*u),-h*u);g.stroke()}g.lineWidth=3;for(let u=0;u<.9;u+=.055){g.beginPath();g.moveTo(-w(u),-h*u);g.lineTo(w(u+.055),-h*(u+.055));g.moveTo(w(u),-h*u);g.lineTo(-w(u+.055),-h*(u+.055));if(u>.3||u<.02)g.stroke()}g.lineWidth=10;[.19,.34,.84].forEach(u=>{g.beginPath();g.moveTo(-w(u)-8,-h*u);g.lineTo(w(u)+8,-h*u);g.stroke()});g.beginPath();g.moveTo(0,-h*.93);g.lineTo(0,-h*1.06);g.stroke();g.restore()}
+// 침대 시트를 엮어 내려오는 탈출 장면(그림)
+function rope(p){const q=g.createLinearGradient(0,0,0,H);q.addColorStop(0,'#15191c');q.addColorStop(1,'#07090a');g.fillStyle=q;g.fillRect(0,0,W,H);const X0=1130;g.fillStyle='#2a1c17';g.fillRect(X0,0,W-X0,H);
+ for(let r_=0;r_<H/34;r_++)for(let k=0;k<9;k++){const x=X0+k*96-(r_%2)*48,a=Math.max(x,X0);if(x+92<X0)continue;g.fillStyle=`rgba(${120+50*hash(r_*9+k)},${62+24*hash(r_*9+k)},46,.34)`;g.fillRect(a,r_*34,x+92-a,30)}
+ const wn=(x,y,l)=>{g.fillStyle='#0a0c0d';g.fillRect(x-84,y-112,168,224);g.fillStyle=l?'#e8b85c':'#101a1f';g.fillRect(x-74,y-102,148,204);g.strokeStyle='#0a0c0d';g.lineWidth=8;g.beginPath();g.moveTo(x,y-102);g.lineTo(x,y+102);g.moveTo(x-74,y);g.lineTo(x+74,y);g.stroke();g.fillStyle='#4d3a31';g.fillRect(x-98,y+110,196,18)};
+ wn(1310,190,0);wn(1660,190,0);wn(1310,560,0);wn(1660,560,0);wn(1310,930,0);wn(1660,930,0);
+ const X=1485,sw=u=>X+Math.sin(t*1.5)*34*u*u,L=ez(p/1.2)*900;wn(X,70,1);
+ for(let i=0;i<9;i++){const y=170+i*100;if(y>170+L)break;const a=sw(i/9),b=sw((i+1)/9);g.strokeStyle='#dcd8cc';g.lineWidth=20;g.lineCap='round';g.beginPath();g.moveTo(a,y);g.quadraticCurveTo((a+b)/2+(i%2?9:-9),y+50,b,y+96);g.stroke();g.fillStyle='#f3efe3';g.beginPath();g.ellipse(a,y,19,13,.3,0,7);g.fill()}g.lineCap='butt';
+ const y=230+Math.min(560,Math.max(0,p-1)*115),u=(y-170)/900,x=sw(u);if(p>1)A(io((p-1)/.4),()=>{const st=Math.sin(t*5);g.strokeStyle=g.fillStyle='#050607';g.lineWidth=22;g.lineCap='round';g.beginPath();g.moveTo(x+26,y+8);g.lineTo(x,y-44+8*st);g.moveTo(x+30,y+14);g.lineTo(x+2,y-10-8*st);g.stroke();g.beginPath();g.roundRect(x+10,y-8,50,104,20);g.fill();g.beginPath();g.arc(x+36,y-38,25,0,7);g.fill();g.fillRect(x+6,y-58,60,9);g.fillRect(x+17,y-82,38,28);g.lineWidth=24;g.beginPath();g.moveTo(x+28,y+90);g.lineTo(x+8,y+128+7*st);g.lineTo(x+10,y+176+7*st);g.moveTo(x+44,y+90);g.lineTo(x+34,y+136-7*st);g.lineTo(x+14,y+168-7*st);g.stroke();g.lineCap='butt'})}
 LAB={who:'가짜 백작',idea:'신문 기사',pitch:'비밀 회의',mark:'고른 사람',trick:'뇌물의 비밀',silent:'침묵',box:'돈 상자',capone:'알 카포네',fall:'추락',end:'백 년 뒤'};
 var THUMB=['eiffel'];window.thumb=thumbT('eiffel',[['에펠탑을',260,220],['팔았다',540,310,RED],['산 사람도 있었다',850,150]],{br:1.15,sa:.8});
