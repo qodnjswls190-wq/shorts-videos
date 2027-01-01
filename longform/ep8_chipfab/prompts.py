@@ -7,7 +7,7 @@ P={
 "boots":"worn dusty safety boots by a door in a small room, close up",
 "cleanroom":"semiconductor cleanroom corridor with yellow light, machines, empty",
 "room":"small cheap one-room apartment at night, mattress on the floor, window with city light",
-"cash":"envelope and korean style banknotes on a table, lamp light, close up, blurred",
+"cash":"thick white paper envelope with a plain stack of yellow-brown banknotes peeking out on a wooden table, lamp light, out of focus",
 "night":"construction workers area at night with welding sparks falling from a high steel structure, no people visible",
 "alley":"empty restaurant alley at night with closed shutters, dim lights, korean city",
 "idle":"idle tower cranes over an unfinished concrete building, grey sky, silent",

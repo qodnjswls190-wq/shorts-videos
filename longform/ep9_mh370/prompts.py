@@ -1,11 +1,11 @@
 P={
-"plane":"passenger airliner flying alone at night above dark clouds, moonlight, distant",
+"plane":"airliner seen from far below as a tiny simple dark silhouette flying high in a huge night sky, two straight wings, thin contrail, moonlit clouds",
 "runway":"airport runway at night, blue and white lights, wet asphalt, control tower far away",
 "cockpit":"empty airliner cockpit at night, glowing instruments, dark sky through the windows",
 "cabin":"empty airliner cabin at night, rows of seats, dim light, window",
 "tower":"empty air traffic control room at night, radar screens glowing green, dark",
 "coast":"dark coastline seen from high altitude at night, small city lights, black sea",
-"satellite":"communication satellite above earth at night, solar panels, dark ocean below",
+"satellite":"curved horizon of planet earth at night seen from orbit, thin blue atmosphere line, stars, dark ocean below",
 "ocean":"vast dark southern ocean with huge waves, storm clouds, no land, desolate",
 "deep":"deep seabed in darkness lit by a single underwater vehicle light, silt, black water",
 "ship":"survey ship with searchlights on a rough ocean at dusk, distant",
