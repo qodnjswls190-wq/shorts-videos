@@ -1,9 +1,9 @@
 P={
-"drop":"single drop of dark red blood in a small glass tube, macro, laboratory light",
-"tube":"tiny glass vials in a steel tray, clean laboratory, macro, cold light",
+"drop":"RAW:extreme macro photograph of one drop of dark red blood hanging from the tip of a thin glass pipette, black background, cinematic film still, dark moody, cold light, film grain, no people, no text",
+"tube":"RAW:macro photograph of several narrow laboratory test tubes with dark red blood samples and black caps in a white rack, dark background, cinematic film still, dark moody, cold light, film grain, no people, no text",
 "campus":"california university campus arcade with arches at dusk, palm trees",
 "lab":"modern laboratory with closed machines and blue light, glass walls, night",
-"machine":"plain black box shaped laboratory machine on a white table, dark room, spotlight, mysterious",
+"machine":"RAW:sleek matte black rectangular medical laboratory device the size of a desktop computer with one small glowing touch screen, on a white table in a dark room, spotlight, cinematic film still, dark moody, cold light, film grain, no people, no text",
 "stage":"empty stage with one spotlight and a stool, large dark auditorium",
 "board":"modern glass boardroom with a long table at night, city lights outside",
 "pharmacy":"clean american pharmacy aisle with shelves, cold light, empty",
