@@ -6,7 +6,7 @@ const names=(rows,p)=>rows.forEach(([a,b],i)=>A(io((p-i*.5)/.4),()=>{T(a,820,360
 V=[
 ['hook_0',B('drop',.9),null],['hook_1',null,ct(p=>{dropP(W/2,470,70);for(let i=0;i<48;i++){const a=i*2.4,r=190+i*13;if(460+Math.sin(a)*r*.5<235)continue;A(io((p-.3-i*.03)/.3)*.85,()=>{g.fillStyle=['#8fd3e6','#6f97a3','#ffcf5c'][i%3];g.beginPath();g.roundRect(W/2+Math.cos(a)*r*1.15-34,460+Math.sin(a)*r*.5-12,68,24,12);g.fill()})}A(io((t-E('hook_1_1')-.5)/.4),()=>S('수백 가지 검사?',W/2,150,120))})],
 ['hook_2',B('board',.6),p=>A(io((t-E('hook_2_1'))/.5),()=>S('모두가 믿었다',W/2,420,180))],['hook_3',null,ct(p=>{T('회사 가치',W/2,250,58,{w:500,c:DIM});A(io((t-E('hook_3_1')+.3)/.3),()=>S(Math.round(90*ez((t-E('hook_3_1')+.3)/1.3))+'억 달러',W/2,450,230,{c:YL}))})],
-['hook_4',B('machine',.95),null],['hook_5',B('machine',.4),p=>S('작동하지 않았다',W/2,430,190,{c:RED})],
+['hook_4',B('machine',.95),null],['hook_5',B('machine',.4),p=>S('작동하지 않았다',W/2,700,190,{c:RED})],
 ttl('machine','피 몇 방울','세계를 속인 기계','테라노스',{s2:112,sz:220}),
 ['start_0',B('campus',.85),tag('2003년','스탠퍼드대학교')],['start_1',B('campus',.55),p=>A(io((t-E('start_1_1')+.6)/.5),()=>S('열아홉 살 창업자',W/2,420,160))],['start_2',B('lab',.7),txt(['테라노스',220])],['start_3',B('tube',.9),null],['start_4',B('tube',.5),null],
 ['star_0',B('board',.75),null],['star_1',null,ct(p=>{names([['월마트 창업자 가문','1억 5,000만 달러']],p-.4);T('투자액',W/2,210,48,{w:500,c:DIM})})],['star_2',null,ct(p=>{T('투자액',W/2,210,48,{w:500,c:DIM});names([['월마트 창업자 가문','1억 5,000만 달러']],9);names([['',''],['루퍼트 머독','1억 2,500만 달러']].slice(0),p+.1>0?p-.2:0)})],
@@ -22,4 +22,4 @@ ttl('machine','피 몇 방울','세계를 속인 기계','테라노스',{s2:112,
 outro('stage','여러분이 투자자였다면','무엇을 물어보셨을까요?','자료: 포춘 · CNN · NPR · PBS · 포브스 등 공개 보도','복역 상황은 2026년 12월 말 보도 기준입니다 · 배경 이미지와 음성은 AI로 제작했습니다',{s2:130}),
 ];
 LAB={start:'2003년, 시작',star:'줄을 선 투자자',secret:'영업 비밀',inside:'내부고발',expose:'드러난 진실',fall:'추락',now:'지금',end:'남은 교훈'};
-var THUMB=['machine'];window.thumb=()=>{thumbT('machine',[['피 몇 방울로',210,165],['세상을 속였다',470,235,RED],['테라노스 사건',800,180,YL]],{br:1.1,sa:.9})();dropP(1700,420,90)};
+var THUMB=['tube'];window.thumb=()=>{thumbT('tube',[['피 몇 방울로',210,165],['세상을 속였다',470,235,RED],['테라노스 사건',800,180,YL]],{br:.75,sa:1})()};
