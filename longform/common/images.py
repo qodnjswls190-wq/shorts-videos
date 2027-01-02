@@ -29,5 +29,5 @@ for n,seed in names:
         for ts in sch.timesteps:
             x=sch.step(u(sch.scale_model_input(x,ts),ts,encoder_hidden_states=e,added_cond_kwargs=dict(text_embeds=q,time_ids=ids)).sample,ts,x).prev_sample
         t2=time.time(); im=vae.decode(x/vae.config.scaling_factor).sample[0]
-    Image.fromarray(((im/2+.5).clamp(0,1)*255).byte().permute(1,2,0).numpy()).save(f"{O}/{n}.png")
+    Image.fromarray(((im/2+.5).clamp(0,1)*255).byte().permute(1,2,0).numpy()).save(O+'/'+(n+'_'+seed if seed and os.environ.get('ALT') else n)+'.png')
     print(n,round(t2-t),round(time.time()-t2),"s",flush=True)
