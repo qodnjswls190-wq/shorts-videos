@@ -43,6 +43,6 @@ ttl('earth','아폴로 13호','달 대신 지구로','산소탱크가 터진 우
 ['end_0',B('control',.55),p=>A(io((t-E('end_0_1'))/.5),()=>S('성공한 실패',W/2,420,200,{c:YL}))],['end_1',B('moon',.7),null],['end_2',null,p=>{dark(1);star();crowd(p,3,3,W/2-220,360,220,()=>YL,{r:72,st:.2});A(io((t-E('end_2_1'))/.5),()=>S('모두, 집으로',W/2,720,160,{c:YL}))}],
 outro('earth','여러분이라면','무엇이 가장 무서웠을까요?','자료: 미국항공우주국(NASA) 사고조사 자료 · 비행일지 · 아폴로 탐사 기록','우주선과 궤도는 실제 비율이 아닌 도식입니다 · 배경 이미지와 음성은 AI로 제작했습니다',{s2:130}),
 ];
-HUD=()=>{const a=E('bang_5'),z=E('back_7');if(t<a||t>z)return;chipR('지구까지',Math.round(stepV([['bang_5',32],['moon_0',33],['moon_3',40],['filter_0',38],['filter_5',30],['filter_8',20],['back_0',7],['back_3',3],['back_5',0]],2))+'만 km',YL,io((t-a)/.5)*(1-io((t-z+.4)/.4)))};
+HUD=()=>{const a=E('bang_5'),z=E('back_5');if(t<a||t>z)return;chipR('지구까지',Math.round(stepV([['bang_5',32],['moon_0',33],['moon_3',40],['filter_0',38],['filter_5',30],['filter_8',20],['back_0',7],['back_3',3],['back_5',0]],2))+'만 km',YL,io((t-a)/.5)*(1-io((t-z+.4)/.4)))};
 LAB={launch:'1970년 4월',bang:'56시간 뒤',boat:'구명보트',moon:'달의 뒤편',filter:'네모와 동그라미',back:'4월 17일',why:'원인',end:'남은 이야기'};
 var THUMB=['earth'];window.thumb=()=>{thumbT('earth',[['산소탱크가 터졌다',210,160],['달 대신 지구로',470,215,RED],['아폴로 13호',810,185,YL]],{br:.8,sa:1})();craft(1560,690,.62,{hole:1,b:1.1,r:-.35})};
