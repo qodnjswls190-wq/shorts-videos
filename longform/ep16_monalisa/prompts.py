@@ -1,9 +1,9 @@
 P={
 "museum":"grand old paris museum gallery hall with ornate gold frames, 1911, empty, dim light",
-"wall":"dark red museum wall with an empty rectangular space and four small hooks between ornate gold frames, 1911",
+"wall":"RAW:dark red damask museum wall with one empty rectangular space and four iron hooks between ornate gold framed landscape paintings, 1911, cinematic film still, dark moody, film grain, no people, no text",
 "night":"paris street at night 1911, gas lamps, wet cobblestones, old buildings",
 "door":"heavy wooden service door and stone staircase in an old museum, light from above",
-"frame":"empty ornate gold picture frame leaning against a stone stairwell wall, dramatic light",
+"frame":"RAW:empty ornate gold picture frame leaning against a stone stairwell wall, dramatic light, cinematic film still, dark moody, film grain, no people, no text",
 "easel":"painter easel with a blank canvas and brushes in a museum gallery, soft window light",
 "station":"old paris railway station with steam, 1911, empty platform, night",
 "cellphone":"stack of 1911 newspapers on a wooden counter, unreadable text, lamp light",
@@ -12,5 +12,5 @@ P={
 "florence":"florence italy skyline with cathedral dome at dusk, 1913, misty",
 "hotel":"modest old hotel room 1913 with a bed and a small table, lamp, suitcase",
 "court":"old italian courtroom with wooden benches, 1914, window light, empty",
-"glass":"museum gallery with a small painting behind thick glass far away, rope barrier, spotlight, painting unreadable",
+"glass":"RAW:museum gallery with dark red walls, one small gold framed painting far away under a spotlight, velvet rope barrier, blurry painting, cinematic film still, dark moody, film grain, no people, no text",
 }

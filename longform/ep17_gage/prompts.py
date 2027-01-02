@@ -1,8 +1,8 @@
 P={
 "rail":"19th century railroad construction through a rocky hill, unfinished tracks, autumn, mist, 1848",
 "rock":"large rock face with a drilled hole, black powder and tools on the ground, 1848, close view",
-"rod":"long heavy iron rod standing against a wooden wall, side light, 19th century",
-"spark":"bright sparks flying in darkness against rock, macro",
+"rod":"RAW:one long straight heavy iron rod leaning against a dark wooden wall, side light, 19th century, cinematic film still, dark moody, film grain, no people, no text",
+"spark":"RAW:explosion of bright orange sparks and dust from a rock face at dusk, motion blur, cinematic film still, dark moody, film grain, no people, no text",
 "cart":"old wooden ox cart on a muddy village road, 19th century, evening, no animals",
 "inn":"19th century wooden inn in a small new england village at dusk, porch, lamp light",
 "doctor":"19th century doctor desk with leather bag, glass bottles and candle",
@@ -11,6 +11,6 @@ P={
 "book":"old medical book with brain engravings on a desk, candle light, close up",
 "coach":"RAW:cinematic film still, old stagecoach with horses on a dusty mountain road, distant silhouette, sunset, 1850s, desaturated teal tones, film grain, no text",
 "chile":"1850s port town of valparaiso on steep hills, old wooden houses, ocean, misty",
-"photo":"old daguerreotype case open on a velvet cloth, blurred dark plate, museum light",
+"photo":"RAW:small antique hinged leather photo case lying closed on dark velvet, brass clasp, museum light, cinematic film still, dark moody, film grain, no people, no text",
 "dawn":"country road toward soft sunrise, 19th century, hopeful, mist",
 }
