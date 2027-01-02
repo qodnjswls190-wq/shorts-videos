@@ -1,11 +1,11 @@
 # trims + speeds voices, writes d/tm.json
 import json,os,subprocess,numpy as np,soundfile as sf
 S=json.load(open('d/S.json'));os.makedirs('d/vt',exist_ok=True);TM={}
-RATE={'nail':5.9,'smoke':4.9,'call':6.2,'noro':6.0,'sec1':5.7,'pct':5.4,'thief':5.6,'earth24':5.3,'lotto':5.6,'light':5.0,'hachi':4.9,'news':6.2,'whale':4.7,'pomp':5.0,'dino':5.3,'honey':5.8,'cat':5.0,'plague':5.6,'deep':5.2,'helmet':5.7,'race':6.3,'domino':5.4,'stop':5.6,'quiz':5.6,'bal':5.4,'tang':5.8,'door':5.0}
-GAP={'nail':.45,'smoke':.75,'call':.28,'noro':.38,'sec1':.7,'pct':.7,'thief':.35,'earth24':.55,'lotto':.7,'light':.55,'hachi':.6,'news':.3,'whale':.55,'pomp':.5,'dino':.45,'honey':.35,'cat':.4,'plague':.35,'deep':.6,'helmet':.35,'race':0,'domino':.8,'stop':.4,'quiz':0,'bal':3.4,'tang':.12,'door':.6}
+RATE={'nail':5.3,'smoke':4.7,'call':5.6,'noro':5.2,'sec1':5.7,'pct':5.4,'thief':5.6,'earth24':5.3,'lotto':5.6,'light':5.0,'hachi':4.9,'news':6.2,'whale':4.7,'pomp':5.0,'dino':5.3,'honey':5.8,'cat':5.0,'plague':5.6,'deep':5.2,'helmet':5.7,'race':6.3,'domino':5.4,'stop':5.6,'quiz':5.6,'bal':5.4,'tang':5.8,'door':5.0}
+GAP={'nail':.55,'smoke':.75,'call':.42,'noro':.5,'sec1':.7,'pct':.7,'thief':.35,'earth24':.55,'lotto':.7,'light':.55,'hachi':.6,'news':.3,'whale':.55,'pomp':.5,'dino':.45,'honey':.35,'cat':.4,'plague':.35,'deep':.6,'helmet':.35,'race':0,'domino':.8,'stop':.4,'quiz':0,'bal':3.4,'tang':.12,'door':.6}
 FIX={'rps':[.1,4.6,8.2,11.8,15.4,19,22.8]}
 import re
-CP=[('십 초만','10초만'),('이십 분.','20분.'),('열두 시간.','12시간.'),('사흘째','3일째'),('이 주가','2주가'),('한 달에서 아홉 달.','1개월에서 9개월.'),('일 년. 심','1년. 심'),('십오 년.','15년.'),('십 년. 폐','10년. 폐'),('일 일 구','119'),('이, 하고','"이~" 하고'),('일곱 시 십 분','7시 10분'),('네 시간 반','4시간 30분'),('삼십 초','30초'),('팔십오 도','85도'),('일 분 넘게','1분 넘게'),('닦는 건,','닦는건')]
+CP=[('십 초만','10초만'),('이십 분.','20분.'),('아홉 달','9개월'),('열두 시간.','12시간.'),('사흘째','3일째'),('이 주가','2주가'),('한 달에서 아홉 달.','1개월에서 9개월.'),('일 년. 심','1년. 심'),('십오 년.','15년.'),('십 년. 폐','10년. 폐'),('일 일 구','119'),('이, 하고','"이~" 하고'),('일곱 시 십 분','7시 10분'),('네 시간 반','4시간 30분'),('삼십 초','30초'),('팔십오 도','85도'),('일 분 넘게','1분 넘게'),('닦는 건,','닦는건')]
 def cap_(s):
     for a,b in CP:s=s.replace(a,b)
     return s
