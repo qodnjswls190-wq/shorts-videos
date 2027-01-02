@@ -8,7 +8,6 @@ P={
 "meeting":"long wooden boardroom table with empty leather chairs, old portraits on the wall, dim",
 "quake":"dark city with collapsed elevated road after an earthquake, smoke, dawn, distant view",
 "airport":"empty airport corridor at night, 1990s, cold light",
-"coin":"single old pound coin on a dark wooden table, macro, spotlight",
 "cell":"small empty prison cell with a narrow window, light beam",
 "rain":"london street in heavy rain at night, blurred lights, reflections",
 }
