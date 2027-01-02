@@ -6,7 +6,7 @@ from safetensors import safe_open
 S=os.environ["WORK"]; O=S+"/img"; os.makedirs(O,exist_ok=True)
 B="cinematic film still, moody noir documentary, desaturated cold teal tones, film grain, deep shadows, empty scene, no people, no text, "
 sys.path.insert(0,os.getcwd()); from prompts import P
-W,H=1152,648//8*8
+W,H=map(int,os.environ.get("SIZE","1152x648").split("x"))
 names=[a.partition(":")[::2] for a in sys.argv[1:]] or [(n,"") for n in P]
 # 1) 텍스트 인코딩만 먼저 하고 메모리를 비운 뒤 2) UNet을 float32로 (bf16 명령이 없는 CPU에서 훨씬 빠름)
 p=StableDiffusionXLPipeline.from_pretrained(S+"/sdxl",unet=None,vae=None,torch_dtype=torch.float32,variant="fp16")

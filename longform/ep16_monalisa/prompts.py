@@ -13,4 +13,6 @@ P={
 "hotel":"modest old hotel room 1913 with a bed and a small table, lamp, suitcase",
 "court":"old italian courtroom with wooden benches, 1914, window light, empty",
 "glass":"RAW:museum gallery with dark red walls, one small gold framed painting far away under a spotlight, velvet rope barrier, blurry painting, cinematic film still, dark moody, film grain, no people, no text",
+# 세로 그림: SIZE=768x1120 images.py mona
+"mona":"RAW:the Mona Lisa by Leonardo da Vinci, the famous renaissance oil painting, half length portrait, folded hands, faint smile, dark veil, misty landscape background, cracked varnish, full painting, no frame",
 }
